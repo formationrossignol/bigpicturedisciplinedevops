@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DevOps Discipline — Plan d’action 3 ans</title>
+  <style>
+    :root {
+      --bg: #f6f7f9;
+      --surface: #ffffff;
+      --surface-alt: #f0f2f5;
+      --text: #111827;
+      --muted: #4b5563;
+      --primary: #1f3b5b;
+      --primary-soft: #e6edf5;
+      --success: #3b7a57;
+      --warning: #9a6a2f;
+      --danger: #8b3a3a;
+      --border: #d6dbe3;
+      --shadow: 0 8px 20px rgba(15, 23, 42, 0.07);
+      --radius: 14px;
+      --space-1: 0.25rem;
+      --space-2: 0.5rem;
+      --space-3: 0.75rem;
+      --space-4: 1rem;
+      --space-5: 1.5rem;
+      --space-6: 2rem;
+      --focus: 2px solid #2563eb;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0f172a;
+      --surface: #111827;
+      --surface-alt: #1f2937;
+      --text: #f3f4f6;
+      --muted: #c0c7d2;
+      --primary: #8fb1d6;
+      --primary-soft: #1f2f44;
+      --success: #77b88b;
+      --warning: #d5a86e;
+      --danger: #dc8888;
+      --border: #334155;
+      --shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+      --focus: 2px solid #93c5fd;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+    }
+
+    a, button, input, select, textarea { font: inherit; }
+
+    :focus-visible {
+      outline: var(--focus);
+      outline-offset: 2px;
+      border-radius: 8px;
+    }
+
+    .container {
+      width: min(1200px, 92vw);
+      margin: 0 auto;
+      padding: var(--space-5) 0 var(--space-6);
+    }
+
+    .sticky-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      backdrop-filter: blur(8px);
+      background: color-mix(in srgb, var(--bg) 88%, transparent);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-inner {
+      width: min(1200px, 92vw);
+      margin: 0 auto;
+      padding: var(--space-4) 0;
+      display: grid;
+      gap: var(--space-3);
+    }
+
+    h1 { margin: 0; font-size: clamp(1.3rem, 1rem + 1.2vw, 2rem); }
+    h2 { margin: 0 0 var(--space-3); font-size: 1.2rem; }
+    h3 { margin: 0; font-size: 1rem; }
+    p { margin: 0; color: var(--muted); }
+
+    .subtitle { font-size: 0.9rem; color: var(--muted); }
+
+    .controls, .filters-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-2);
+      align-items: center;
+    }
+
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 0.55rem 0.85rem;
+      cursor: pointer;
+      transition: transform 120ms ease, box-shadow 120ms ease;
+    }
+
+    .btn:hover { transform: translateY(-1px); box-shadow: var(--shadow); }
+    .btn.primary { background: var(--primary); color: #fff; border-color: transparent; }
+
+    .input {
+      flex: 1;
+      min-width: 220px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--surface);
+      color: var(--text);
+      padding: 0.55rem 0.7rem;
+    }
+
+    .pill {
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 0.35rem 0.75rem;
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .pill.active { background: var(--primary-soft); border-color: var(--primary); color: var(--primary); }
+
+    .section { margin-top: var(--space-6); }
+
+    .grid {
+      display: grid;
+      gap: var(--space-4);
+    }
+
+    .grid.kpi { grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); }
+    .grid.three { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+    .grid.pillars { grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: var(--space-4);
+      box-shadow: var(--shadow);
+      transition: transform 130ms ease;
+    }
+
+    .card:hover { transform: translateY(-2px); }
+
+    .kpi-value { font-size: 1.5rem; font-weight: 700; color: var(--primary); }
+
+    .tag {
+      display: inline-block;
+      font-size: 0.76rem;
+      margin-right: var(--space-1);
+      margin-top: var(--space-1);
+      padding: 0.2rem 0.5rem;
+      border-radius: 999px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+
+    .status {
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-top: var(--space-2);
+      display: inline-block;
+    }
+
+    .status.plan { color: var(--warning); }
+    .status.progress { color: var(--primary); }
+    .status.done { color: var(--success); }
+
+    .timeline-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--space-4);
+    }
+
+    .timeline-year h3 { margin-bottom: var(--space-2); }
+
+    .counter {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: var(--space-2);
+    }
+
+    .operating-diagram {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--space-3);
+      align-items: center;
+      text-align: center;
+      margin-bottom: var(--space-4);
+    }
+
+    .node {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: var(--space-3);
+      font-weight: 600;
+    }
+
+    .node.core { grid-column: 2; background: var(--primary-soft); color: var(--primary); }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--surface);
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    th, td {
+      text-align: left;
+      padding: 0.6rem;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.9rem;
+    }
+
+    .tabs { display: flex; gap: var(--space-2); margin-bottom: var(--space-3); }
+    .tab-btn.active { background: var(--primary-soft); color: var(--primary); border-color: var(--primary); }
+
+    dialog {
+      border: none;
+      border-radius: var(--radius);
+      max-width: 720px;
+      width: 92vw;
+      padding: 0;
+      background: var(--surface);
+      color: var(--text);
+      box-shadow: var(--shadow);
+    }
+
+    dialog::backdrop { background: rgba(0, 0, 0, 0.45); }
+
+    .modal-head, .modal-body { padding: var(--space-4); }
+    .modal-head {
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 130px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--surface);
+      color: var(--text);
+      padding: var(--space-3);
+      resize: vertical;
+    }
+
+    .footer { margin-top: var(--space-6); padding-bottom: var(--space-6); }
+
+    @media (max-width: 900px) {
+      .timeline-grid { grid-template-columns: 1fr; }
+      .operating-diagram { grid-template-columns: 1fr; }
+      .node.core { grid-column: auto; }
+    }
+
+    @media print {
+      .sticky-header, .btn, .filters-row, .tabs { display: none !important; }
+      body { background: #fff; color: #000; }
+      .card { box-shadow: none; border: 1px solid #bbb; }
+      .section { break-inside: avoid; page-break-inside: avoid; }
+      @page { size: A4; margin: 12mm; }
+    }
+  </style>
+</head>
+<body>
+  <header class="sticky-header" aria-label="En-tête principal">
+    <div class="header-inner">
+      <div>
+        <h1 id="page-title"></h1>
+        <p id="page-subtitle" class="subtitle"></p>
+      </div>
+      <div class="controls">
+        <button id="exportJson" class="btn" aria-label="Exporter les données JSON">Exporter JSON</button>
+        <button id="printBtn" class="btn" aria-label="Imprimer la page">Imprimer/PDF</button>
+        <button id="themeBtn" class="btn" aria-label="Activer ou désactiver le mode sombre">Mode sombre</button>
+        <input id="searchInput" class="input" aria-label="Rechercher dans les cartes" type="search" placeholder="Recherche globale…" />
+      </div>
+      <div class="filters-row" id="filters" aria-label="Filtres multi-critères"></div>
+    </div>
+  </header>
+
+  <main class="container" id="app">
+    <section class="section" aria-labelledby="exec-title">
+      <h2 id="exec-title">Résumé Exécutif</h2>
+      <div class="grid kpi" id="kpiGrid"></div>
+      <div class="grid three" style="margin-top:1rem">
+        <div class="card"><h3>Priorités</h3><ul id="prioritiesList"></ul></div>
+        <div class="card"><h3>Risques majeurs</h3><ul id="risksList"></ul></div>
+        <div class="card"><h3>North Star</h3><p id="northStar">À compléter</p></div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="timeline-title">
+      <h2 id="timeline-title">Timeline 3 ans</h2>
+      <p class="counter" id="timelineCounter"></p>
+      <div class="timeline-grid" id="timelineGrid"></div>
+    </section>
+
+    <section class="section" aria-labelledby="pillars-title">
+      <h2 id="pillars-title">Les 9 Piliers</h2>
+      <p class="counter" id="pillarCounter"></p>
+      <div class="grid pillars" id="pillarsGrid"></div>
+    </section>
+
+    <section class="section" aria-labelledby="opmodel-title">
+      <h2 id="opmodel-title">Vue Operating Model</h2>
+      <div class="card">
+        <div class="operating-diagram" id="operatingDiagram"></div>
+        <h3>RACI simplifié</h3>
+        <table aria-label="Table RACI" id="raciTable"></table>
+        <h3 style="margin-top:1rem">Interfaces</h3>
+        <ul id="interfacesList"></ul>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="offers-title">
+      <h2 id="offers-title">Vue Offre ESN</h2>
+      <div class="card">
+        <div class="tabs" role="tablist" aria-label="Onglets offre">
+          <button class="btn tab-btn active" data-tab="advisory" role="tab">Advisory</button>
+          <button class="btn tab-btn" data-tab="build" role="tab">Build</button>
+          <button class="btn tab-btn" data-tab="run" role="tab">Run</button>
+        </div>
+        <div class="grid three" id="offersGrid"></div>
+        <button id="downloadTemplate" class="btn primary" style="margin-top:1rem">Télécharger la trame</button>
+      </div>
+    </section>
+
+    <footer class="footer section">
+      <div class="card">
+        <p id="updatedAt"></p>
+        <label for="notes"><strong>Notes</strong></label>
+        <textarea id="notes" aria-label="Notes éditables persistées localement" placeholder="Ajoutez vos notes ici..."></textarea>
+      </div>
+    </footer>
+  </main>
+
+  <dialog id="pillarModal" aria-label="Détails du pilier">
+    <div class="modal-head">
+      <h3 id="modalTitle"></h3>
+      <button class="btn" id="closeModal" aria-label="Fermer les détails">Fermer</button>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+  </dialog>
+
+  <script>
+    const data = {
+      meta: {
+        title: "DevOps Discipline — Plan d’action 3 ans",
+        subtitle: "Operating Model | Offre | Plateforme | SRE | DevSecOps | People | Économie | Rayonnement"
+      },
+      kpis: [
+        { id: "ca", label: "CA DevOps", value: "À compléter", unit: "€", note: "Trajectoire annuelle" },
+        { id: "marge", label: "Marge", value: "À compléter", unit: "%", note: "EBIT/GM" },
+        { id: "adoption", label: "% adoption plateforme", value: "À compléter", unit: "%", note: "Comptes actifs" },
+        { id: "mttr", label: "MTTR", value: "À compléter", unit: "h", note: "Moyenne consolidée" }
+      ],
+      priorities: [
+        { id: "p1", text: "À compléter" },
+        { id: "p2", text: "À compléter" },
+        { id: "p3", text: "À compléter" }
+      ],
+      risks: [
+        { id: "r1", text: "À compléter", mitigation: "À compléter" },
+        { id: "r2", text: "À compléter", mitigation: "À compléter" },
+        { id: "r3", text: "À compléter", mitigation: "À compléter" }
+      ],
+      timeline: {
+        Y1: [
+          { id: "y1-1", title: "Cadrage portefeuille", desc: "Prioriser offres et cibles.", pillar: "Offre & Productisation", type: "Initiative", owner: "À compléter", status: "À planifier", tags: ["Y1", "Offre"] },
+          { id: "y1-2", title: "MVP plateforme interne", desc: "Services golden path.", pillar: "Platform Engineering", type: "Livrable", owner: "À compléter", status: "En cours", tags: ["Y1", "Plateforme"] },
+          { id: "y1-3", title: "Baseline SRE", desc: "SLO/SLI minimaux.", pillar: "Excellence Delivery & SRE", type: "Objectif", owner: "À compléter", status: "À planifier", tags: ["Y1", "SRE"] }
+        ],
+        Y2: [
+          { id: "y2-1", title: "Scale productisation", desc: "Industrialiser les packs.", pillar: "Offre & Productisation", type: "Initiative", owner: "À compléter", status: "À planifier", tags: ["Y2"] },
+          { id: "y2-2", title: "Security gates", desc: "Contrôles DevSecOps automatiques.", pillar: "DevSecOps & Conformité", type: "Livrable", owner: "À compléter", status: "À planifier", tags: ["Y2"] },
+          { id: "y2-3", title: "Academy DevOps", desc: "Parcours talents certifiant.", pillar: "People & Talent", type: "Initiative", owner: "À compléter", status: "En cours", tags: ["Y2"] }
+        ],
+        Y3: [
+          { id: "y3-1", title: "Modèle économique stabilisé", desc: "Pilotage unifié marge/valeur.", pillar: "Pilotage Économique", type: "KPI", owner: "À compléter", status: "À planifier", tags: ["Y3"] },
+          { id: "y3-2", title: "Go-to-market étendu", desc: "Rayonnement externe amplifié.", pillar: "Rayonnement & Influence", type: "Initiative", owner: "À compléter", status: "À planifier", tags: ["Y3"] },
+          { id: "y3-3", title: "Operating model mature", desc: "Rituels gouvernance consolidés.", pillar: "Organisation & Gouvernance", type: "Objectif", owner: "À compléter", status: "Fait", tags: ["Y3"] }
+        ]
+      },
+      pillars: [
+        "Positionnement & Différenciation",
+        "Organisation & Gouvernance",
+        "Offre & Productisation",
+        "Platform Engineering",
+        "Excellence Delivery & SRE",
+        "DevSecOps & Conformité",
+        "People & Talent",
+        "Pilotage Économique",
+        "Rayonnement & Influence"
+      ].map((name, i) => ({
+        id: `pillar-${i + 1}`,
+        name,
+        description: "À compléter",
+        objectives: { Y1: ["À compléter"], Y2: ["À compléter"], Y3: ["À compléter"] },
+        initiatives: ["À compléter", "À compléter", "À compléter"],
+        deliverables: ["À compléter", "À compléter"],
+        kpis: ["À compléter", "À compléter", "À compléter"],
+        risks: [
+          { risk: "À compléter", mitigation: "À compléter" },
+          { risk: "À compléter", mitigation: "À compléter" }
+        ],
+        dependencies: ["À compléter", "À compléter"]
+      })),
+      operatingModel: {
+        actors: ["Discipline centrale", "BU", "Delivery", "Commerce", "Sécurité", "Plateforme"],
+        raci: [
+          { activite: "Roadmap discipline", discipline: "A/R", bu: "C", delivery: "C", commerce: "I", securite: "C", plateforme: "C" },
+          { activite: "Design offre", discipline: "A", bu: "R", delivery: "C", commerce: "R", securite: "I", plateforme: "C" },
+          { activite: "Run gouvernance", discipline: "A", bu: "R", delivery: "R", commerce: "I", securite: "C", plateforme: "R" }
+        ],
+        interfaces: ["Comités mensuels — À compléter", "Rituels delivery — À compléter", "Boucles GTM — À compléter"]
+      },
+      offers: {
+        advisory: [
+          { title: "Assessment DevOps", cible: "À compléter", prerequis: "À compléter", livrables: "À compléter", valeur: "À compléter", risques: "À compléter" },
+          { title: "Target Operating Model", cible: "À compléter", prerequis: "À compléter", livrables: "À compléter", valeur: "À compléter", risques: "À compléter" }
+        ],
+        build: [
+          { title: "Factory CI/CD", cible: "À compléter", prerequis: "À compléter", livrables: "À compléter", valeur: "À compléter", risques: "À compléter" },
+          { title: "Platform MVP", cible: "À compléter", prerequis: "À compléter", livrables: "À compléter", valeur: "À compléter", risques: "À compléter" }
+        ],
+        run: [
+          { title: "SRE Managed", cible: "À compléter", prerequis: "À compléter", livrables: "À compléter", valeur: "À compléter", risques: "À compléter" },
+          { title: "SecOps Run", cible: "À compléter", prerequis: "À compléter", livrables: "À compléter", valeur: "À compléter", risques: "À compléter" }
+        ]
+      }
+    };
+
+    const state = {
+      search: "",
+      year: "all",
+      pillar: "all",
+      type: "all",
+      tab: "advisory",
+      dark: false
+    };
+
+    const storageKeys = {
+      prefs: "devops-dashboard-prefs",
+      notes: "devops-dashboard-notes"
+    };
+
+    const yearOptions = ["all", "Y1", "Y2", "Y3"];
+    const typeOptions = ["all", "Objectif", "Initiative", "Livrable", "KPI", "Risque", "Dépendance"];
+
+    function savePrefs() {
+      localStorage.setItem(storageKeys.prefs, JSON.stringify(state));
+    }
+
+    function loadPrefs() {
+      try {
+        const prefs = JSON.parse(localStorage.getItem(storageKeys.prefs));
+        if (prefs) Object.assign(state, prefs);
+      } catch (_) {}
+      const notes = localStorage.getItem(storageKeys.notes);
+      if (notes) document.getElementById("notes").value = notes;
+      document.documentElement.setAttribute("data-theme", state.dark ? "dark" : "light");
+    }
+
+    function buildFilters() {
+      const container = document.getElementById("filters");
+      container.innerHTML = "";
+
+      const addGroup = (label, list, key) => {
+        const wrap = document.createElement("div");
+        wrap.className = "controls";
+        const title = document.createElement("span");
+        title.textContent = `${label}:`;
+        title.style.fontWeight = "600";
+        wrap.appendChild(title);
+        list.forEach(value => {
+          const btn = document.createElement("button");
+          btn.className = `pill ${state[key] === value ? "active" : ""}`;
+          btn.textContent = value;
+          btn.type = "button";
+          btn.addEventListener("click", () => {
+            state[key] = value;
+            savePrefs();
+            buildFilters();
+            render();
+          });
+          wrap.appendChild(btn);
+        });
+        container.appendChild(wrap);
+      };
+
+      addGroup("Année", yearOptions, "year");
+      addGroup("Pilier", ["all", ...data.pillars.map(p => p.name)], "pillar");
+      addGroup("Type", typeOptions, "type");
+    }
+
+    function matchesFilters(item, yearKey) {
+      const text = `${item.title} ${item.desc} ${item.pillar} ${item.type} ${item.owner} ${item.tags.join(" ")}`.toLowerCase();
+      if (state.search && !text.includes(state.search.toLowerCase())) return false;
+      if (state.year !== "all" && yearKey !== state.year) return false;
+      if (state.pillar !== "all" && item.pillar !== state.pillar) return false;
+      if (state.type !== "all" && item.type !== state.type) return false;
+      return true;
+    }
+
+    function renderExecutive() {
+      document.getElementById("page-title").textContent = data.meta.title;
+      document.getElementById("page-subtitle").textContent = data.meta.subtitle;
+
+      const kpiGrid = document.getElementById("kpiGrid");
+      kpiGrid.innerHTML = "";
+      data.kpis.forEach(k => {
+        kpiGrid.innerHTML += `<article class="card"><p>${k.label}</p><p class="kpi-value">${k.value} ${k.unit}</p><p>${k.note}</p></article>`;
+      });
+
+      document.getElementById("prioritiesList").innerHTML = data.priorities.map(p => `<li>${p.text}</li>`).join("");
+      document.getElementById("risksList").innerHTML = data.risks.map(r => `<li>${r.text} — mitigation: ${r.mitigation}</li>`).join("");
+    }
+
+    function renderTimeline() {
+      const timelineGrid = document.getElementById("timelineGrid");
+      timelineGrid.innerHTML = "";
+      let visible = 0;
+
+      ["Y1", "Y2", "Y3"].forEach(year => {
+        const items = data.timeline[year].filter(it => matchesFilters(it, year));
+        visible += items.length;
+        const col = document.createElement("div");
+        col.className = "timeline-year";
+        col.innerHTML = `<h3>${year.replace("Y", "Année ")}</h3>`;
+        items.forEach(item => {
+          const statusClass = item.status === "Fait" ? "done" : item.status === "En cours" ? "progress" : "plan";
+          const tags = [year, item.pillar, item.type, ...item.tags].map(t => `<span class="tag">${t}</span>`).join("");
+          col.innerHTML += `
+            <article class="card" tabindex="0" aria-label="Jalon ${item.title}">
+              <h3>${item.title}</h3>
+              <p>${item.desc}</p>
+              <p><strong>Owner:</strong> ${item.owner}</p>
+              <div>${tags}</div>
+              <span class="status ${statusClass}">${item.status}</span>
+            </article>
+          `;
+        });
+        timelineGrid.appendChild(col);
+      });
+
+      document.getElementById("timelineCounter").textContent = `${visible} jalon(s) visible(s)`;
+    }
+
+    function pillarMatches(p) {
+      const raw = JSON.stringify(p).toLowerCase();
+      if (state.search && !raw.includes(state.search.toLowerCase())) return false;
+      if (state.pillar !== "all" && p.name !== state.pillar) return false;
+      return true;
+    }
+
+    function openPillarModal(p) {
+      document.getElementById("modalTitle").textContent = p.name;
+      document.getElementById("modalBody").innerHTML = `
+        <p>${p.description}</p>
+        <h4>Objectifs</h4>
+        <ul>
+          <li>Y1: ${p.objectives.Y1.join(", ")}</li>
+          <li>Y2: ${p.objectives.Y2.join(", ")}</li>
+          <li>Y3: ${p.objectives.Y3.join(", ")}</li>
+        </ul>
+        <h4>Initiatives majeures</h4><ul>${p.initiatives.map(i => `<li>${i}</li>`).join("")}</ul>
+        <h4>Livrables</h4><ul>${p.deliverables.map(i => `<li>${i}</li>`).join("")}</ul>
+        <h4>KPIs</h4><ul>${p.kpis.map(i => `<li>${i}</li>`).join("")}</ul>
+        <h4>Risques & mitigations</h4><ul>${p.risks.map(r => `<li>${r.risk} — ${r.mitigation}</li>`).join("")}</ul>
+        <h4>Dépendances</h4><ul>${p.dependencies.map(d => `<li>${d}</li>`).join("")}</ul>
+      `;
+      document.getElementById("pillarModal").showModal();
+    }
+
+    function renderPillars() {
+      const grid = document.getElementById("pillarsGrid");
+      grid.innerHTML = "";
+      const visible = data.pillars.filter(pillarMatches);
+      visible.forEach(p => {
+        const card = document.createElement("article");
+        card.className = "card";
+        card.innerHTML = `
+          <h3>${p.name}</h3>
+          <p>${p.description}</p>
+          <div style="margin:0.5rem 0">
+            <span class="tag">Y1</span><span class="tag">Y2</span><span class="tag">Y3</span>
+          </div>
+          <button class="btn" aria-label="Voir les détails du pilier ${p.name}">Détails</button>
+        `;
+        card.querySelector("button").addEventListener("click", () => openPillarModal(p));
+        grid.appendChild(card);
+      });
+      document.getElementById("pillarCounter").textContent = `${visible.length} pilier(s) visible(s)`;
+    }
+
+    function renderOperatingModel() {
+      const diagram = document.getElementById("operatingDiagram");
+      diagram.innerHTML = `
+        <div class="node">BU</div>
+        <div class="node core">Discipline centrale</div>
+        <div class="node">Plateforme</div>
+        <div class="node">Delivery</div>
+        <div class="node">Commerce</div>
+        <div class="node">Sécurité</div>
+      `;
+
+      const raciTable = document.getElementById("raciTable");
+      raciTable.innerHTML = `
+        <thead>
+          <tr><th>Activité</th><th>Discipline</th><th>BU</th><th>Delivery</th><th>Commerce</th><th>Sécurité</th><th>Plateforme</th></tr>
+        </thead>
+        <tbody>
+          ${data.operatingModel.raci.map(r => `<tr><td>${r.activite}</td><td>${r.discipline}</td><td>${r.bu}</td><td>${r.delivery}</td><td>${r.commerce}</td><td>${r.securite}</td><td>${r.plateforme}</td></tr>`).join("")}
+        </tbody>
+      `;
+
+      document.getElementById("interfacesList").innerHTML = data.operatingModel.interfaces.map(i => `<li>${i}</li>`).join("");
+    }
+
+    function renderOffers() {
+      const cards = data.offers[state.tab] || [];
+      const offersGrid = document.getElementById("offersGrid");
+      offersGrid.innerHTML = "";
+      cards.forEach(o => {
+        offersGrid.innerHTML += `
+          <article class="card" tabindex="0" aria-label="Pack ${o.title}">
+            <h3>${o.title}</h3>
+            <p><strong>Cible:</strong> ${o.cible}</p>
+            <p><strong>Prérequis:</strong> ${o.prerequis}</p>
+            <p><strong>Livrables:</strong> ${o.livrables}</p>
+            <p><strong>Valeur:</strong> ${o.valeur}</p>
+            <p><strong>Risques:</strong> ${o.risques}</p>
+          </article>
+        `;
+      });
+      document.querySelectorAll(".tab-btn").forEach(btn => btn.classList.toggle("active", btn.dataset.tab === state.tab));
+    }
+
+    function render() {
+      renderExecutive();
+      renderTimeline();
+      renderPillars();
+      renderOperatingModel();
+      renderOffers();
+      document.getElementById("updatedAt").textContent = `Dernière mise à jour : ${new Date().toLocaleString("fr-FR")}`;
+    }
+
+    document.getElementById("searchInput").addEventListener("input", (e) => {
+      state.search = e.target.value;
+      savePrefs();
+      render();
+    });
+
+    document.getElementById("themeBtn").addEventListener("click", () => {
+      state.dark = !state.dark;
+      document.documentElement.setAttribute("data-theme", state.dark ? "dark" : "light");
+      savePrefs();
+    });
+
+    document.getElementById("printBtn").addEventListener("click", () => window.print());
+
+    document.getElementById("exportJson").addEventListener("click", () => {
+      const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "devops-plan-3-ans.json";
+      a.click();
+      URL.revokeObjectURL(a.href);
+    });
+
+    document.getElementById("downloadTemplate").addEventListener("click", () => {
+      const txt = "Trame Offre ESN\n- Cible:\n- Prérequis:\n- Livrables:\n- Valeur:\n- Risques:\nÀ compléter";
+      const blob = new Blob([txt], { type: "text/plain" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "trame-offre-esn.txt";
+      a.click();
+      URL.revokeObjectURL(a.href);
+    });
+
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.tab = btn.dataset.tab;
+        savePrefs();
+        renderOffers();
+      });
+    });
+
+    document.getElementById("closeModal").addEventListener("click", () => document.getElementById("pillarModal").close());
+
+    document.getElementById("notes").addEventListener("input", (e) => {
+      localStorage.setItem(storageKeys.notes, e.target.value);
+    });
+
+    loadPrefs();
+    document.getElementById("searchInput").value = state.search;
+    buildFilters();
+    render();
+  </script>
+</body>
+</html>
