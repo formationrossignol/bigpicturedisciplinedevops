@@ -1,0 +1,800 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Roadmap – Discipline DevOps (3 ans)</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #f5f7fb;
+      --bg-alt: #edf2f8;
+      --text: #10131a;
+      --muted: #4d5566;
+      --glass: rgba(255,255,255,0.68);
+      --glass-border: rgba(255,255,255,0.48);
+      --shadow: 0 12px 40px rgba(25,34,58,.12);
+      --focus: #4e7dff;
+      --year1: #eef5ff;
+      --year2: #f2f8ef;
+      --year3: #fff4ec;
+      --major: #d92d20;
+      --fort: #f79009;
+      --moyen: #fdb022;
+      --support: #98a2b3;
+      --inconnu: #667085;
+      --radius: 18px;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0d111a;
+      --bg-alt: #111827;
+      --text: #f5f7ff;
+      --muted: #c5cfdf;
+      --glass: rgba(20, 27, 39, 0.72);
+      --glass-border: rgba(255,255,255,.10);
+      --shadow: 0 12px 42px rgba(0,0,0,.36);
+      --focus: #80a8ff;
+      --year1: #16233a;
+      --year2: #183122;
+      --year3: #382415;
+      --support: #9aa5b1;
+      --inconnu: #a4adba;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(1200px 600px at 10% -10%, #b8cbff2e, transparent),
+        radial-gradient(1000px 500px at 100% 0, #ffd6b327, transparent),
+        var(--bg);
+      min-height: 100vh;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image: radial-gradient(rgba(120,120,140,.10) 0.7px, transparent 0.7px);
+      background-size: 3px 3px;
+      opacity: .22;
+    }
+    .app { max-width: 1400px; margin: 0 auto; padding: 20px; }
+    .glass {
+      background: var(--glass);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(14px);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+    .header { padding: 24px; margin-bottom: 18px; }
+    h1 { margin: 0; font-size: clamp(1.4rem, 3vw, 2.1rem); }
+    .subtitle { color: var(--muted); margin-top: 8px; }
+    .header-top { display: flex; gap: 14px; align-items: start; justify-content: space-between; flex-wrap: wrap; }
+    .theme-toggle { border: 0; background: var(--bg-alt); color: var(--text); border-radius: 999px; padding: 10px 14px; cursor: pointer; font-weight: 600; }
+
+    .kpis { margin-top: 18px; display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); }
+    .kpi { padding: 16px; border-radius: 14px; background: linear-gradient(135deg, rgba(255,255,255,.35), rgba(255,255,255,.06)); border: 1px solid var(--glass-border); }
+    .kpi small { color: var(--muted); display: block; margin-bottom: 8px; }
+    .kpi strong { font-size: 1.55rem; }
+
+    .sticky { position: sticky; top: 8px; z-index: 10; padding: 16px; margin-bottom: 14px; }
+    .legends, .filters { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    .row { margin-bottom: 10px; }
+    .tag { border-radius: 999px; padding: 5px 10px; font-size: .82rem; border: 1px solid transparent; background: var(--bg-alt); }
+    .tag.year1 { background: var(--year1); }
+    .tag.year2 { background: var(--year2); }
+    .tag.year3 { background: var(--year3); }
+    .dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; margin-right: 6px; }
+    .i-major { background: var(--major); }
+    .i-fort { background: var(--fort); }
+    .i-moyen { background: var(--moyen); }
+    .i-support { background: var(--support); }
+    .i-inconnu { background: var(--inconnu); }
+
+    label { font-size: .88rem; color: var(--muted); }
+    select, input[type="text"] {
+      background: var(--bg-alt);
+      color: var(--text);
+      border: 1px solid var(--glass-border);
+      border-radius: 10px;
+      padding: 8px;
+      min-height: 38px;
+    }
+    .filter-group { display: grid; gap: 6px; }
+    .switch { display: inline-flex; gap: 8px; align-items: center; font-size: .9rem; }
+
+    .actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+    button.action { border: 0; background: linear-gradient(135deg, #4f7dff, #5ea9ff); color: white; border-radius: 12px; padding: 9px 12px; font-weight: 600; cursor: pointer; }
+
+    .kanban { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 14px; }
+    .col { padding: 12px; border-radius: 16px; min-height: 280px; }
+    .col[data-year="Année 1"] { background: color-mix(in srgb, var(--year1) 75%, transparent); }
+    .col[data-year="Année 2"] { background: color-mix(in srgb, var(--year2) 75%, transparent); }
+    .col[data-year="Année 3"] { background: color-mix(in srgb, var(--year3) 75%, transparent); }
+    .cards { display: grid; gap: 12px; }
+    .card {
+      width: 100%;
+      text-align: left;
+      border: 1px solid var(--glass-border);
+      border-radius: 14px;
+      padding: 12px;
+      background: var(--glass);
+      color: var(--text);
+      cursor: pointer;
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+    .card:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
+    .card:focus-visible, button:focus-visible, select:focus-visible, input:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+    .card h3 { margin: 0 0 10px; font-size: .98rem; }
+    .meta { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 7px; }
+
+    .critical {
+      border-color: color-mix(in srgb, #ffd447 60%, transparent);
+      box-shadow: inset 0 0 0 1px rgba(255,212,71,.4);
+    }
+
+    .timeline { margin-top: 16px; padding: 16px; }
+    .timeline-track { display: flex; flex-wrap: nowrap; overflow-x: auto; gap: 10px; align-items: center; }
+    .step { min-width: 230px; padding: 10px; border-radius: 12px; border: 1px solid var(--glass-border); background: var(--glass); }
+    .arrow { opacity: .6; }
+
+    dialog { border: 1px solid var(--glass-border); border-radius: 18px; max-width: 760px; width: calc(100% - 24px); background: var(--bg); color: var(--text); }
+    dialog::backdrop { background: rgba(10,16,30,.5); }
+    .modal-content { padding: 18px; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    pre { background: var(--bg-alt); padding: 12px; border-radius: 12px; overflow: auto; }
+
+    @media (max-width: 980px) {
+      .kanban { grid-template-columns: 1fr; }
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="glass header">
+      <div class="header-top">
+        <div>
+          <h1>Roadmap – Discipline DevOps (3 ans)</h1>
+          <div class="subtitle">Catégories d’initiative • Référentiel LEAD@Thales • Impact • Chemin critique</div>
+        </div>
+        <button class="theme-toggle" id="themeToggle" aria-label="Basculer le thème clair/sombre">🌗 Thème</button>
+      </div>
+      <div class="kpis" id="kpis"></div>
+    </header>
+
+    <section class="glass sticky" aria-label="Filtres & Légendes">
+      <div class="row legends" id="impactLegend"></div>
+      <div class="row legends">
+        <span class="tag year1">Année 1</span><span class="tag year2">Année 2</span><span class="tag year3">Année 3</span>
+        <span class="tag">⭐ Chemin critique</span>
+      </div>
+      <div class="filters" id="filters"></div>
+      <div class="actions">
+        <button class="action" id="toggleCriticalMode">Mode chemin critique</button>
+        <button class="action" id="exportJson">Exporter JSON</button>
+        <button class="action" id="exportCsv">Exporter CSV</button>
+      </div>
+    </section>
+
+    <section id="timelineSection" class="glass timeline" hidden></section>
+
+    <main class="kanban" id="kanban" aria-live="polite"></main>
+  </div>
+
+  <dialog id="detailModal" aria-label="Détails initiative">
+    <div class="modal-content" id="modalContent"></div>
+  </dialog>
+
+  <script>
+    const yamlRaw = `roadmap_devops:
+
+  - initiative: "Success stories internes (4 mois)"
+    categorie: "Gestion du changement"
+    lead_thales: ["Inspirer pour engager"]
+    impact: inconnu
+    horizon: "Année 1"
+    chemin_critique: false
+    duree_mois: 4
+    debut: "Y1-M02"
+    fin: "Y1-M05"
+
+  - initiative: "Roadshow interne (3 mois)"
+    categorie: "Gestion du changement"
+    lead_thales: ["Inspirer pour engager", "Inclure"]
+    impact: inconnu
+    horizon: "Année 1"
+    chemin_critique: false
+    duree_mois: 3
+    debut: "Y1-M03"
+    fin: "Y1-M05"
+
+  - initiative: "Créer un Soft Centre of Excellence ou Chapter/Guild (4 mois)"
+    categorie: "Transverses"
+    lead_thales: ["Faire grandir les autres et soi-même", "Inclure"]
+    impact: inconnu
+    horizon: "Année 1"
+    chemin_critique: true
+    duree_mois: 4
+    debut: "Y1-M01"
+    fin: "Y1-M04"
+
+  - initiative: "Création de contenu pour réseaux sociaux professionnels (6 mois)"
+    categorie: "Transverses"
+    lead_thales: ["Inspirer pour engager", "Imaginer le futur"]
+    impact: inconnu
+    horizon: "Année 2"
+    chemin_critique: false
+    duree_mois: 6
+    debut: "Y2-M03"
+    fin: "Y2-M08"
+
+  - initiative: "Construction d'un kit générique DevOps pour les RAO (4 mois)"
+    categorie: "Développement business"
+    lead_thales: ["Proposer des solutions centrées sur l’utilisateur"]
+    impact: inconnu
+    horizon: "Année 1"
+    chemin_critique: false
+    duree_mois: 4
+    debut: "Y1-M04"
+    fin: "Y1-M07"
+
+  - initiative: "Templates de réponses techniques (3 mois)"
+    categorie: "Développement business"
+    lead_thales: ["Proposer des solutions centrées sur l’utilisateur"]
+    impact: inconnu
+    horizon: "Année 1"
+    chemin_critique: false
+    duree_mois: 3
+    debut: "Y1-M05"
+    fin: "Y1-M07"
+
+  - initiative: "Modèles d’organisation projet DevOps (4 mois)"
+    categorie: "Développement business"
+    lead_thales: ["Proposer des solutions centrées sur l’utilisateur", "Agir avec agilité"]
+    impact: inconnu
+    horizon: "Année 1"
+    chemin_critique: true
+    duree_mois: 4
+    debut: "Y1-M03"
+    fin: "Y1-M06"
+
+  - initiative: "Standard d’argumentaire DevOps (3 mois)"
+    categorie: "Développement business"
+    lead_thales: ["Proposer des solutions centrées sur l’utilisateur"]
+    impact: inconnu
+    horizon: "Année 1"
+    chemin_critique: false
+    duree_mois: 3
+    debut: "Y1-M06"
+    fin: "Y1-M08"
+
+  - initiative: "KPI différenciants (4 mois)"
+    categorie: "Développement business"
+    lead_thales: ["Agir avec agilité"]
+    impact: inconnu
+    horizon: "Année 2"
+    chemin_critique: false
+    duree_mois: 4
+    debut: "Y2-M01"
+    fin: "Y2-M04"
+
+  - initiative: "Cas clients documentés (6 mois)"
+    categorie: "Développement business"
+    lead_thales: ["Proposer des solutions centrées sur l’utilisateur"]
+    impact: inconnu
+    horizon: "Année 2"
+    chemin_critique: false
+    duree_mois: 6
+    debut: "Y2-M06"
+    fin: "Y2-M11"
+
+  - initiative: "Reprendre les sessions de sensibilisation (4 mois)"
+    categorie: "Développement des compétences"
+    lead_thales: ["Faire grandir les autres et soi-même"]
+    impact: inconnu
+    horizon: "Année 1"
+    chemin_critique: false
+    duree_mois: 4
+    debut: "Y1-M02"
+    fin: "Y1-M05"
+
+  - initiative: "Capitaliser l'essentiel dans un livre blanc (6 mois)"
+    categorie: "Développement des compétences"
+    lead_thales: ["Imaginer le futur", "Inspirer pour engager"]
+    impact: inconnu
+    horizon: "Année 3"
+    chemin_critique: false
+    duree_mois: 6
+    debut: "Y3-M03"
+    fin: "Y3-M08"
+
+  - initiative: "Identifier des coachs DevOps (4 mois)"
+    categorie: "Développement des compétences"
+    lead_thales: ["Faire grandir les autres et soi-même"]
+    impact: inconnu
+    horizon: "Année 1"
+    chemin_critique: true
+    duree_mois: 4
+    debut: "Y1-M04"
+    fin: "Y1-M07"
+
+  - initiative: "Affiner le référentiel de compétences DevOps (5 mois)"
+    categorie: "Développement des compétences"
+    lead_thales: ["Faire grandir les autres et soi-même"]
+    impact: inconnu
+    horizon: "Année 1"
+    chemin_critique: true
+    duree_mois: 5
+    debut: "Y1-M06"
+    fin: "Y1-M10"
+
+  - initiative: "Plan formation : sensibilisation / coaching / certifications (8 mois)"
+    categorie: "Développement des compétences"
+    lead_thales: ["Faire grandir les autres et soi-même"]
+    impact: inconnu
+    horizon: "Année 2"
+    chemin_critique: true
+    duree_mois: 8
+    debut: "Y2-M02"
+    fin: "Y2-M09"
+
+  - initiative: "Créer un noyau transverse : cadre, accompagnement, standards (4 mois)"
+    categorie: "Communauté nationale"
+    lead_thales: ["Inclure", "Faire grandir les autres et soi-même"]
+    impact: inconnu
+    horizon: "Année 1"
+    chemin_critique: true
+    duree_mois: 4
+    debut: "Y1-M02"
+    fin: "Y1-M05"
+
+  - initiative: "Mettre en place les moyens et outils (email, diffusion, Sphere, Wiki) (2 mois)"
+    categorie: "Communauté nationale"
+    lead_thales: ["Inclure"]
+    impact: inconnu
+    horizon: "Année 1"
+    chemin_critique: false
+    duree_mois: 2
+    debut: "Y1-M03"
+    fin: "Y1-M04"
+
+  - initiative: "Kick-off de la communauté (2 mois)"
+    categorie: "Communauté nationale"
+    lead_thales: ["Inspirer pour engager"]
+    impact: inconnu
+    horizon: "Année 1"
+    chemin_critique: false
+    duree_mois: 2
+    debut: "Y1-M05"
+    fin: "Y1-M06"
+
+  - initiative: "Nommer des correspondants locaux (5 mois)"
+    categorie: "Communauté nationale"
+    lead_thales: ["Inclure", "Faire grandir les autres et soi-même"]
+    impact: inconnu
+    horizon: "Année 2"
+    chemin_critique: false
+    duree_mois: 5
+    debut: "Y2-M04"
+    fin: "Y2-M08"
+
+  - initiative: "Cartographier les initiatives locales (3 mois)"
+    categorie: "Communauté nationale"
+    lead_thales: ["Imaginer le futur"]
+    impact: inconnu
+    horizon: "Année 1"
+    chemin_critique: false
+    duree_mois: 3
+    debut: "Y1-M01"
+    fin: "Y1-M03"
+
+  - initiative: "Concevoir un backlog de sujets (2 mois)"
+    categorie: "Communauté nationale"
+    lead_thales: ["Agir avec agilité"]
+    impact: inconnu
+    horizon: "Année 1"
+    chemin_critique: false
+    duree_mois: 2
+    debut: "Y1-M07"
+    fin: "Y1-M08"
+
+  - initiative: "Construire un catalogue de building blocks (6 mois)"
+    categorie: "Industrialisation / Standardisation"
+    lead_thales: ["Proposer des solutions centrées sur l’utilisateur", "Agir avec agilité"]
+    impact: inconnu
+    horizon: "Année 1"
+    chemin_critique: true
+    duree_mois: 6
+    debut: "Y1-M07"
+    fin: "Y1-M12"
+
+  - initiative: "Règles communes minimales (Golden Path) (5 mois)"
+    categorie: "Industrialisation / Standardisation"
+    lead_thales: ["Agir avec agilité"]
+    impact: inconnu
+    horizon: "Année 1"
+    chemin_critique: true
+    duree_mois: 5
+    debut: "Y1-M08"
+    fin: "Y1-M12"
+
+  - initiative: "Vision DevOps formalisée (charte) (3 mois)"
+    categorie: "Industrialisation / Standardisation"
+    lead_thales: ["Imaginer le futur", "Inspirer pour engager"]
+    impact: inconnu
+    horizon: "Année 1"
+    chemin_critique: true
+    duree_mois: 3
+    debut: "Y1-M01"
+    fin: "Y1-M03"
+
+  - initiative: "Framework métriques transverse (5 mois)"
+    categorie: "Industrialisation / Standardisation"
+    lead_thales: ["Agir avec agilité"]
+    impact: inconnu
+    horizon: "Année 2"
+    chemin_critique: true
+    duree_mois: 5
+    debut: "Y2-M01"
+    fin: "Y2-M05"
+
+  - initiative: "Établir guidelines DevOps pour dossiers d'expertise (4 mois)"
+    categorie: "Filière expertise"
+    lead_thales: ["Proposer des solutions centrées sur l’utilisateur"]
+    impact: inconnu
+    horizon: "Année 2"
+    chemin_critique: false
+    duree_mois: 4
+    debut: "Y2-M02"
+    fin: "Y2-M05"
+
+  - initiative: "Répertorier les experts DevOps (3 mois)"
+    categorie: "Filière expertise"
+    lead_thales: ["Faire grandir les autres et soi-même"]
+    impact: inconnu
+    horizon: "Année 1"
+    chemin_critique: false
+    duree_mois: 3
+    debut: "Y1-M09"
+    fin: "Y1-M11"
+
+  - initiative: "Conseil sur les dossiers d'expertise (12 mois)"
+    categorie: "Filière expertise"
+    lead_thales: ["Proposer des solutions centrées sur l’utilisateur"]
+    impact: inconnu
+    horizon: "Année 2"
+    chemin_critique: false
+    duree_mois: 12
+    debut: "Y2-M01"
+    fin: "Y2-M12"
+
+  - initiative: "Construction d'une IDP interne (10 mois)"
+    categorie: "Innover, préparer l'avenir"
+    lead_thales: ["Imaginer le futur", "Agir avec agilité"]
+    impact: inconnu
+    horizon: "Année 2"
+    chemin_critique: true
+    duree_mois: 10
+    debut: "Y2-M03"
+    fin: "Y2-M12"
+
+  - initiative: "DevSecOps / intégrer la sécurité (6 mois)"
+    categorie: "Innover, préparer l'avenir"
+    lead_thales: ["Agir avec agilité"]
+    impact: inconnu
+    horizon: "Année 2"
+    chemin_critique: true
+    duree_mois: 6
+    debut: "Y2-M06"
+    fin: "Y2-M11"
+
+  - initiative: "Scan sécurité standard (4 mois)"
+    categorie: "Innover, préparer l'avenir"
+    lead_thales: ["Agir avec agilité"]
+    impact: inconnu
+    horizon: "Année 2"
+    chemin_critique: false
+    duree_mois: 4
+    debut: "Y2-M01"
+    fin: "Y2-M04"
+
+  - initiative: "Industrialisation plateforme DevOps (12 mois)"
+    categorie: "Innover, préparer l'avenir"
+    lead_thales: ["Imaginer le futur", "Agir avec agilité"]
+    impact: inconnu
+    horizon: "Année 3"
+    chemin_critique: true
+    duree_mois: 12
+    debut: "Y3-M01"
+    fin: "Y3-M12"
+
+  - initiative: "Self-service plateforme DevOps (8 mois)"
+    categorie: "Innover, préparer l'avenir"
+    lead_thales: ["Proposer des solutions centrées sur l’utilisateur"]
+    impact: inconnu
+    horizon: "Année 3"
+    chemin_critique: true
+    duree_mois: 8
+    debut: "Y3-M04"
+    fin: "Y3-M11"
+
+  - initiative: "Catalogue de services plateforme DevOps (6 mois)"
+    categorie: "Innover, préparer l'avenir"
+    lead_thales: ["Proposer des solutions centrées sur l’utilisateur"]
+    impact: inconnu
+    horizon: "Année 3"
+    chemin_critique: false
+    duree_mois: 6
+    debut: "Y3-M02"
+    fin: "Y3-M07"
+
+  - initiative: "Benchmark interne DevOps (4 mois)"
+    categorie: "Industrialisation / Standardisation"
+    lead_thales: ["Agir avec agilité"]
+    impact: inconnu
+    horizon: "Année 3"
+    chemin_critique: false
+    duree_mois: 4
+    debut: "Y3-M06"
+    fin: "Y3-M09"
+
+  - initiative: "Participation conférences / rayonnement DevOps (6 mois)"
+    categorie: "Transverses"
+    lead_thales: ["Inspirer pour engager"]
+    impact: inconnu
+    horizon: "Année 3"
+    chemin_critique: false
+    duree_mois: 6
+    debut: "Y3-M07"
+    fin: "Y3-M12"`;
+
+    const IMPACT_ORDER = { MAJEUR: 0, FORT: 1, MOYEN: 2, SUPPORT: 3, INCONNU: 4 };
+    const impactLegend = {
+      MAJEUR: { emoji: '🔴', className: 'i-major' },
+      FORT: { emoji: '🟠', className: 'i-fort' },
+      MOYEN: { emoji: '🟡', className: 'i-moyen' },
+      SUPPORT: { emoji: '⚪', className: 'i-support' },
+      INCONNU: { emoji: '❔', className: 'i-inconnu' }
+    };
+
+    const state = { criticalMode: false, query: '', onlyCritical: false, selected: { categorie: new Set(), lead_thales: new Set(), impact: new Set(), horizon: new Set() } };
+
+    function parseRoadmap(yaml) {
+      const lines = yaml.split('\n');
+      const entries = [];
+      let current = null;
+      for (const lineRaw of lines) {
+        const line = lineRaw.trim();
+        if (line.startsWith('- initiative:')) {
+          if (current) entries.push(current);
+          current = { initiative: val(line), lead_thales: [] };
+        } else if (!current || !line) {
+          continue;
+        } else if (line.startsWith('categorie:')) current.categorie = val(line);
+        else if (line.startsWith('lead_thales:')) {
+          current.lead_thales = val(line).replace(/^\[/, '').replace(/\]$/, '').split(',').map(v => v.trim().replace(/^"|"$/g, '')).filter(Boolean);
+        }
+        else if (line.startsWith('impact:')) current.impact = val(line);
+        else if (line.startsWith('horizon:')) current.horizon = val(line);
+        else if (line.startsWith('chemin_critique:')) current.chemin_critique = val(line) === 'true';
+        else if (line.startsWith('duree_mois:')) current.duree_mois = Number(val(line));
+        else if (line.startsWith('debut:')) current.debut = val(line);
+        else if (line.startsWith('fin:')) current.fin = val(line);
+      }
+      if (current) entries.push(current);
+      return entries.map(normalize);
+    }
+
+    function val(line) {
+      return line.split(':').slice(1).join(':').trim().replace(/^"|"$/g, '');
+    }
+
+    function normalize(item) {
+      const m = item.initiative.match(/\((\d+)\s+mois\)/i);
+      const duration_months = m ? Number(m[1]) : null;
+      return {
+        raw: { ...item },
+        ...item,
+        duration_months,
+        impact_normalized: normalizeImpact(item.impact),
+      };
+    }
+
+    function normalizeImpact(raw) {
+      const v = (raw || '').toLowerCase().trim();
+      if (v === '🔴') return 'MAJEUR';
+      if (v === '🟠') return 'FORT';
+      if (v === '🟡') return 'MOYEN';
+      if (v === '⚪') return 'SUPPORT';
+      if (v === 'inconnu' || !v) return 'INCONNU';
+      if (v.includes('majeur')) return 'MAJEUR';
+      if (v.includes('fort')) return 'FORT';
+      if (v.includes('moyen')) return 'MOYEN';
+      if (v.includes('support')) return 'SUPPORT';
+      return 'INCONNU';
+    }
+
+    const initiatives = parseRoadmap(yamlRaw);
+
+    function setup() {
+      renderLegends();
+      renderFilters();
+      document.getElementById('themeToggle').onclick = () => {
+        document.documentElement.dataset.theme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+      };
+      document.getElementById('toggleCriticalMode').onclick = () => { state.criticalMode = !state.criticalMode; render(); };
+      document.getElementById('exportJson').onclick = exportJson;
+      document.getElementById('exportCsv').onclick = exportCsv;
+      render();
+    }
+
+    function renderLegends() {
+      const el = document.getElementById('impactLegend');
+      el.innerHTML = Object.entries(impactLegend).map(([k, v]) => `<span class="tag"><span class="dot ${v.className}"></span>${v.emoji} ${k}</span>`).join('');
+    }
+
+    function unique(field) {
+      return [...new Set(initiatives.flatMap(i => field === 'lead_thales' ? i.lead_thales : i[field]))];
+    }
+
+    function makeMulti(name, options) {
+      return `<div class="filter-group"><label for="f-${name}">${name}</label><select id="f-${name}" multiple aria-label="Filtre ${name}">${options.map(v => `<option value="${v}">${v}</option>`).join('')}</select></div>`;
+    }
+
+    function renderFilters() {
+      const host = document.getElementById('filters');
+      host.innerHTML = [
+        makeMulti('categorie', unique('categorie')),
+        makeMulti('lead_thales', unique('lead_thales')),
+        makeMulti('impact', ['MAJEUR','FORT','MOYEN','SUPPORT','INCONNU']),
+        makeMulti('horizon', ['Année 1','Année 2','Année 3']),
+        `<div class="filter-group"><label for="q">Recherche initiative</label><input id="q" type="text" placeholder="Rechercher..." aria-label="Recherche texte initiative"></div>`,
+        `<label class="switch"><input type="checkbox" id="onlyCritical"> Uniquement chemin critique</label>`
+      ].join('');
+
+      ['categorie','lead_thales','impact','horizon'].forEach(f => {
+        const select = document.getElementById(`f-${f}`);
+        select.addEventListener('change', () => {
+          state.selected[f] = new Set([...select.selectedOptions].map(o => o.value));
+          render();
+        });
+      });
+      document.getElementById('q').addEventListener('input', (e) => { state.query = e.target.value.toLowerCase(); render(); });
+      document.getElementById('onlyCritical').addEventListener('change', (e) => { state.onlyCritical = e.target.checked; render(); });
+    }
+
+    function filtered() {
+      return initiatives.filter(i => {
+        if (state.onlyCritical && !i.chemin_critique) return false;
+        if (state.query && !i.initiative.toLowerCase().includes(state.query)) return false;
+        if (state.selected.categorie.size && !state.selected.categorie.has(i.categorie)) return false;
+        if (state.selected.impact.size && !state.selected.impact.has(i.impact_normalized)) return false;
+        if (state.selected.horizon.size && !state.selected.horizon.has(i.horizon)) return false;
+        if (state.selected.lead_thales.size && !i.lead_thales.some(v => state.selected.lead_thales.has(v))) return false;
+        return true;
+      });
+    }
+
+    function sorter(a, b) {
+      if (a.chemin_critique !== b.chemin_critique) return Number(b.chemin_critique) - Number(a.chemin_critique);
+      const impactDiff = IMPACT_ORDER[a.impact_normalized] - IMPACT_ORDER[b.impact_normalized];
+      if (impactDiff) return impactDiff;
+      if (a.duration_months === null && b.duration_months === null) return 0;
+      if (a.duration_months === null) return 1;
+      if (b.duration_months === null) return -1;
+      return b.duration_months - a.duration_months;
+    }
+
+    function metrics(items) {
+      const critical = items.filter(i => i.chemin_critique);
+      const criticalDuration = critical.reduce((acc, i) => acc + (i.duration_months ?? 0), 0);
+      return { total: items.length, critical: critical.length, criticalDuration };
+    }
+
+    function render() {
+      const items = filtered();
+      const m = metrics(items);
+      document.getElementById('kpis').innerHTML = `
+      <article class="kpi"><small>#initiatives</small><strong>${m.total}</strong></article>
+      <article class="kpi"><small>#chemin critique</small><strong>${m.critical}</strong></article>
+      <article class="kpi"><small>durée totale chemin critique</small><strong>${m.criticalDuration} mois</strong></article>`;
+
+      const years = ['Année 1','Année 2','Année 3'];
+      const board = document.getElementById('kanban');
+      board.innerHTML = years.map(year => {
+        const cards = items.filter(i => i.horizon === year).sort(sorter).map(card).join('');
+        return `<section class="col" data-year="${year}"><h2>${year}</h2><div class="cards">${cards || '<p>Aucune initiative.</p>'}</div></section>`;
+      }).join('');
+
+      board.querySelectorAll('.card').forEach(btn => btn.addEventListener('click', () => openModal(items.find(i => i.initiative === btn.dataset.id))));
+      renderTimeline(items);
+    }
+
+    function card(i) {
+      const imp = impactLegend[i.impact_normalized];
+      const duration = i.duration_months !== null ? `${i.duration_months} mois` : 'Je ne sais pas';
+      const yearClass = i.horizon === 'Année 1' ? 'year1' : i.horizon === 'Année 2' ? 'year2' : 'year3';
+      return `<button class="card ${i.chemin_critique ? 'critical' : ''}" data-id="${i.initiative}" aria-label="Détails ${i.initiative}">
+        <h3>${i.initiative} ${i.chemin_critique ? '⭐' : ''}</h3>
+        <div class="meta"><span class="tag">${i.categorie}</span><span class="tag ${yearClass}">${i.horizon}</span></div>
+        <div class="meta">${i.lead_thales.map(l => `<span class="tag">${l}</span>`).join('')}</div>
+        <div class="meta"><span class="tag"><span class="dot ${imp.className}"></span>${imp.emoji} ${i.impact_normalized}</span><span class="tag">Durée: ${duration}</span></div>
+      </button>`;
+    }
+
+    function renderTimeline(items) {
+      const el = document.getElementById('timelineSection');
+      if (!state.criticalMode) { el.hidden = true; return; }
+      const crit = items.filter(i => i.chemin_critique).sort((a,b) => {
+        const order = ['Année 1','Année 2','Année 3'];
+        const oy = order.indexOf(a.horizon) - order.indexOf(b.horizon);
+        if (oy) return oy;
+        const oi = IMPACT_ORDER[a.impact_normalized] - IMPACT_ORDER[b.impact_normalized];
+        if (oi) return oi;
+        return (b.duration_months ?? -1) - (a.duration_months ?? -1);
+      });
+      const yearDur = ['Année 1','Année 2','Année 3'].map(y => `${y}: ${crit.filter(i => i.horizon===y).reduce((a,i)=>a+(i.duration_months??0),0)} mois`).join(' • ');
+      const total = crit.reduce((a,i)=>a+(i.duration_months??0),0);
+      el.hidden = false;
+      el.innerHTML = `<h2>Mode chemin critique</h2><p>Durée totale chemin critique: <strong>${total} mois</strong></p><p>${yearDur}</p><p>Enchaînement basé sur l’ordre des items ⭐ (horizon puis priorité).</p>
+      <div class="timeline-track">${crit.map((i,idx)=>`<div class="step"><strong>${i.initiative}</strong><div>${i.horizon} • ${i.duration_months ?? 'Je ne sais pas'}</div></div>${idx<crit.length-1?'<span class="arrow">➜</span>':''}`).join('')}</div>`;
+    }
+
+    function openModal(i) {
+      if (!i) return;
+      const modal = document.getElementById('detailModal');
+      const miroText = `Initiative: ${i.initiative}\nCatégorie: ${i.categorie}\nLEAD@Thales: ${i.lead_thales.join(', ')}\nImpact: ${i.impact_normalized}\nHorizon: ${i.horizon}\nChemin critique: ${i.chemin_critique}\nDurée: ${i.duration_months ?? 'Je ne sais pas'}`;
+      const yaml = `- initiative: "${i.raw.initiative}"\n  categorie: "${i.raw.categorie}"\n  lead_thales: [${i.raw.lead_thales.map(v=>`"${v}"`).join(', ')}]\n  impact: ${i.raw.impact}\n  horizon: "${i.raw.horizon}"\n  chemin_critique: ${i.raw.chemin_critique}\n  duree_mois: ${i.raw.duree_mois}\n  debut: "${i.raw.debut}"\n  fin: "${i.raw.fin}"`;
+      document.getElementById('modalContent').innerHTML = `
+        <h3>${i.initiative}</h3>
+        <div class="grid-2">
+          <div><h4>Champs bruts</h4><pre>${escapeHtml(JSON.stringify(i.raw, null, 2))}</pre></div>
+          <div><h4>Champs normalisés</h4><pre>${escapeHtml(JSON.stringify({ impact_normalized: i.impact_normalized, duration_months: i.duration_months, horizon: i.horizon, chemin_critique: i.chemin_critique }, null, 2))}</pre></div>
+        </div>
+        <p>duration_months calculé: <strong>${i.duration_months ?? 'Je ne sais pas'}</strong></p>
+        <div class="actions">
+          <button class="action" id="copyMiro">Copier pour Miro</button>
+          <button class="action" id="copyYaml">Copier YAML de cette initiative</button>
+          <button class="action" id="closeModal">Fermer</button>
+        </div>`;
+      document.getElementById('copyMiro').onclick = () => navigator.clipboard.writeText(miroText);
+      document.getElementById('copyYaml').onclick = () => navigator.clipboard.writeText(yaml);
+      document.getElementById('closeModal').onclick = () => modal.close();
+      modal.showModal();
+    }
+
+    function escapeHtml(s) { return s.replace(/[&<>]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[c])); }
+
+    function exportJson() {
+      const items = filtered();
+      const payload = { initiatives: items, metrics: metrics(items) };
+      download('roadmap_devops_normalisee.json', JSON.stringify(payload, null, 2), 'application/json');
+    }
+
+    function exportCsv() {
+      const items = filtered();
+      const headers = ['initiative','categorie','lead_thales','impact','impact_normalized','horizon','chemin_critique','duration_months','debut','fin'];
+      const rows = items.map(i => headers.map(h => {
+        const value = h === 'lead_thales' ? i[h].join(' | ') : i[h];
+        return `"${String(value ?? '').replaceAll('"','""')}"`;
+      }).join(','));
+      download('roadmap_devops_normalisee.csv', [headers.join(','), ...rows].join('\n'), 'text/csv');
+    }
+
+    function download(name, text, type) {
+      const blob = new Blob([text], { type });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = name; a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    setup();
+  </script>
+</body>
+</html>
