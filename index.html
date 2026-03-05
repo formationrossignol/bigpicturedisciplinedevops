@@ -24,6 +24,8 @@
       --support: #98a2b3;
       --inconnu: #667085;
       --radius: 18px;
+      --label-col: 270px;
+      --month-col: 42px;
     }
 
     [data-theme="dark"] {
@@ -110,7 +112,68 @@
     .actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
     button.action { border: 0; background: linear-gradient(135deg, #4f7dff, #5ea9ff); color: white; border-radius: 12px; padding: 9px 12px; font-weight: 600; cursor: pointer; }
 
-    .kanban { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 14px; }
+    .timeline { margin-top: 16px; padding: 18px; overflow: hidden; }
+    .timeline-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; flex-wrap: wrap; }
+    .timeline-title { margin: 0; font-size: 1.1rem; }
+    .timeline-note { color: var(--muted); font-size: .92rem; }
+    .timeline-wrapper { overflow: auto; border: 1px solid var(--glass-border); border-radius: 14px; }
+    .year-band {
+      display: grid;
+      grid-template-columns: var(--label-col) repeat(36, var(--month-col));
+      position: sticky;
+      top: 0;
+      z-index: 2;
+      background: color-mix(in srgb, var(--bg-alt) 84%, transparent);
+      border-bottom: 1px solid var(--glass-border);
+    }
+    .year-band .year-label { padding: 10px 12px; font-size: .88rem; font-weight: 700; border-right: 1px solid var(--glass-border); }
+    .year-block { text-align: center; font-size: .82rem; padding: 10px 0; border-right: 1px solid var(--glass-border); font-weight: 600; }
+    .month-band {
+      display: grid;
+      grid-template-columns: var(--label-col) repeat(36, var(--month-col));
+      position: sticky;
+      top: 38px;
+      z-index: 2;
+      background: color-mix(in srgb, var(--bg-alt) 88%, transparent);
+      border-bottom: 1px solid var(--glass-border);
+    }
+    .month-band .month { padding: 8px 0; text-align: center; font-size: .72rem; color: var(--muted); border-right: 1px solid color-mix(in srgb, var(--glass-border) 65%, transparent); }
+    .rows { display: grid; }
+    .t-row {
+      display: grid;
+      grid-template-columns: var(--label-col) repeat(36, var(--month-col));
+      min-height: 52px;
+      border-bottom: 1px solid color-mix(in srgb, var(--glass-border) 75%, transparent);
+      position: relative;
+    }
+    .t-row:hover { background: color-mix(in srgb, var(--bg-alt) 40%, transparent); }
+    .initiative-label { padding: 10px 12px; display: flex; flex-direction: column; justify-content: center; gap: 4px; border-right: 1px solid var(--glass-border); }
+    .initiative-label strong { font-size: .86rem; }
+    .initiative-label small { color: var(--muted); font-size: .74rem; }
+    .month-cell { border-right: 1px dashed color-mix(in srgb, var(--glass-border) 45%, transparent); }
+    .bar {
+      position: absolute;
+      top: 8px;
+      height: 34px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 10px;
+      font-size: .73rem;
+      font-weight: 600;
+      border: 1px solid rgba(255,255,255,.28);
+      box-shadow: 0 10px 20px rgba(0,0,0,.14), inset 0 0 0 1px rgba(255,255,255,.12);
+      cursor: pointer;
+      backdrop-filter: blur(4px);
+    }
+    .bar strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .bar.critical { outline: 2px solid #ffd447; }
+    .bar-year1 { background: linear-gradient(135deg, #4f7dff, #6ca0ff); }
+    .bar-year2 { background: linear-gradient(135deg, #2c9750, #45b167); }
+    .bar-year3 { background: linear-gradient(135deg, #c76925, #dd8a44); }
+
+    .kanban { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 14px; margin-top: 16px; }
     .col { padding: 12px; border-radius: 16px; min-height: 280px; }
     .col[data-year="Année 1"] { background: color-mix(in srgb, var(--year1) 75%, transparent); }
     .col[data-year="Année 2"] { background: color-mix(in srgb, var(--year2) 75%, transparent); }
@@ -137,11 +200,6 @@
       box-shadow: inset 0 0 0 1px rgba(255,212,71,.4);
     }
 
-    .timeline { margin-top: 16px; padding: 16px; }
-    .timeline-track { display: flex; flex-wrap: nowrap; overflow-x: auto; gap: 10px; align-items: center; }
-    .step { min-width: 230px; padding: 10px; border-radius: 12px; border: 1px solid var(--glass-border); background: var(--glass); }
-    .arrow { opacity: .6; }
-
     dialog { border: 1px solid var(--glass-border); border-radius: 18px; max-width: 760px; width: calc(100% - 24px); background: var(--bg); color: var(--text); }
     dialog::backdrop { background: rgba(10,16,30,.5); }
     .modal-content { padding: 18px; }
@@ -151,6 +209,9 @@
     @media (max-width: 980px) {
       .kanban { grid-template-columns: 1fr; }
       .grid-2 { grid-template-columns: 1fr; }
+      .year-band,
+      .month-band,
+      .t-row { grid-template-columns: 210px repeat(36, 34px); }
     }
   </style>
 </head>
@@ -181,7 +242,7 @@
       </div>
     </section>
 
-    <section id="timelineSection" class="glass timeline" hidden></section>
+    <section id="timelineSection" class="glass timeline"></section>
 
     <main class="kanban" id="kanban" aria-live="polite"></main>
   </div>
@@ -563,6 +624,9 @@
     };
 
     const state = { criticalMode: false, query: '', onlyCritical: false, selected: { categorie: new Set(), lead_thales: new Set(), impact: new Set(), horizon: new Set() } };
+    const TOTAL_MONTHS = 36;
+    const GRID_LABEL_WIDTH = 270;
+    const GRID_MONTH_WIDTH = 42;
 
     function parseRoadmap(yaml) {
       const lines = yaml.split('\n');
@@ -727,22 +791,51 @@
       </button>`;
     }
 
+    function parseIndex(period) {
+      const match = (period || '').match(/^Y(\d+)-M(\d{2})$/i);
+      if (!match) return null;
+      const year = Number(match[1]);
+      const month = Number(match[2]);
+      return (year - 1) * 12 + month;
+    }
+
+    function monthLabel(idx) {
+      const y = Math.ceil(idx / 12);
+      const m = idx - (y - 1) * 12;
+      return `Y${y}-M${String(m).padStart(2, '0')}`;
+    }
+
     function renderTimeline(items) {
       const el = document.getElementById('timelineSection');
-      if (!state.criticalMode) { el.hidden = true; return; }
-      const crit = items.filter(i => i.chemin_critique).sort((a,b) => {
-        const order = ['Année 1','Année 2','Année 3'];
-        const oy = order.indexOf(a.horizon) - order.indexOf(b.horizon);
-        if (oy) return oy;
-        const oi = IMPACT_ORDER[a.impact_normalized] - IMPACT_ORDER[b.impact_normalized];
-        if (oi) return oi;
-        return (b.duration_months ?? -1) - (a.duration_months ?? -1);
-      });
-      const yearDur = ['Année 1','Année 2','Année 3'].map(y => `${y}: ${crit.filter(i => i.horizon===y).reduce((a,i)=>a+(i.duration_months??0),0)} mois`).join(' • ');
-      const total = crit.reduce((a,i)=>a+(i.duration_months??0),0);
-      el.hidden = false;
-      el.innerHTML = `<h2>Mode chemin critique</h2><p>Durée totale chemin critique: <strong>${total} mois</strong></p><p>${yearDur}</p><p>Enchaînement basé sur l’ordre des items ⭐ (horizon puis priorité).</p>
-      <div class="timeline-track">${crit.map((i,idx)=>`<div class="step"><strong>${i.initiative}</strong><div>${i.horizon} • ${i.duration_months ?? 'Je ne sais pas'}</div></div>${idx<crit.length-1?'<span class="arrow">➜</span>':''}`).join('')}</div>`;
+      const sorted = [...items].sort((a, b) => (parseIndex(a.debut) ?? 999) - (parseIndex(b.debut) ?? 999) || sorter(a, b));
+      const displayed = state.criticalMode ? sorted.filter(i => i.chemin_critique) : sorted;
+      const months = Array.from({ length: TOTAL_MONTHS }, (_, i) => i + 1);
+
+      const yearBand = `<div class="year-band"><div class="year-label">Initiative</div><div class="year-block" style="grid-column: span 12; background: var(--year1)">Année 1</div><div class="year-block" style="grid-column: span 12; background: var(--year2)">Année 2</div><div class="year-block" style="grid-column: span 12; background: var(--year3)">Année 3</div></div>`;
+      const monthBand = `<div class="month-band"><div class="year-label">Fenêtre: Y1-M01 → Y3-M12</div>${months.map(m => `<div class="month">${monthLabel(m).split('-')[1]}</div>`).join('')}</div>`;
+
+      const rows = displayed.map(i => {
+        const start = parseIndex(i.debut);
+        const end = parseIndex(i.fin);
+        if (!start || !end) return '';
+        const left = GRID_LABEL_WIDTH + (start - 1) * GRID_MONTH_WIDTH;
+        const width = Math.max(GRID_MONTH_WIDTH, (end - start + 1) * GRID_MONTH_WIDTH - 4);
+        const yClass = i.horizon === 'Année 1' ? 'bar-year1' : i.horizon === 'Année 2' ? 'bar-year2' : 'bar-year3';
+        return `<div class="t-row">
+          <div class="initiative-label">
+            <strong>${i.initiative}</strong>
+            <small>${i.categorie} • ${i.debut} → ${i.fin}</small>
+          </div>
+          ${months.map(() => '<div class="month-cell"></div>').join('')}
+          <button class="bar ${yClass} ${i.chemin_critique ? 'critical' : ''}" style="left:${left}px; width:${width}px" data-id="${i.initiative}" aria-label="Détails ${i.initiative}">
+            <strong>${i.chemin_critique ? '⭐ ' : ''}${i.initiative}</strong>
+            <span>${i.duree_mois}m</span>
+          </button>
+        </div>`;
+      }).join('');
+
+      el.innerHTML = `<div class="timeline-head"><h2 class="timeline-title">Timeline premium ${state.criticalMode ? '• Chemin critique' : '• Vue complète'}</h2><span class="timeline-note">Barres positionnées à partir de <strong>debut</strong> et <strong>fin</strong>.</span></div><div class="timeline-wrapper">${yearBand}${monthBand}<div class="rows">${rows || '<p style="padding:12px">Aucune initiative.</p>'}</div></div>`;
+      el.querySelectorAll('.bar').forEach(btn => btn.addEventListener('click', () => openModal(items.find(i => i.initiative === btn.dataset.id))));
     }
 
     function openModal(i) {
