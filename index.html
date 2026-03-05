@@ -1,893 +1,1404 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Roadmap – Discipline DevOps (3 ans)</title>
-  <style>
-    :root {
-      color-scheme: light dark;
-      --bg: #f5f7fb;
-      --bg-alt: #edf2f8;
-      --text: #10131a;
-      --muted: #4d5566;
-      --glass: rgba(255,255,255,0.68);
-      --glass-border: rgba(255,255,255,0.48);
-      --shadow: 0 12px 40px rgba(25,34,58,.12);
-      --focus: #4e7dff;
-      --year1: #eef5ff;
-      --year2: #f2f8ef;
-      --year3: #fff4ec;
-      --major: #d92d20;
-      --fort: #f79009;
-      --moyen: #fdb022;
-      --support: #98a2b3;
-      --inconnu: #667085;
-      --radius: 18px;
-      --label-col: 270px;
-      --month-col: 42px;
-    }
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Roadmap DevOps — Plan de Métro</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=Fraunces:ital,opsz,wght@0,9..144,100..900;1,9..144,100..900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0a0c10;
+  --bg2: #10131a;
+  --paper: #f5f0e8;
+  --ink: #0a0c10;
+  --cream: #ede8de;
+  --gold: #c8a84b;
+  --gold-dim: #8a7235;
+  --neon-y1: #00d4ff;
+  --neon-y2: #7cff6e;
+  --neon-y3: #ff6b6b;
+  --cat1: #3d9fff;
+  --cat2: #ff7043;
+  --cat3: #b39ddb;
+  --cat4: #4db6ac;
+  --cat5: #f06292;
+  --cat6: #81c784;
+  --cat7: #ffb74d;
+  --cat8: #e57373;
+  --panel-w: 480px;
+  --mono: 'DM Mono', monospace;
+  --serif: 'Fraunces', Georgia, serif;
+}
 
-    [data-theme="dark"] {
-      --bg: #0d111a;
-      --bg-alt: #111827;
-      --text: #f5f7ff;
-      --muted: #c5cfdf;
-      --glass: rgba(20, 27, 39, 0.72);
-      --glass-border: rgba(255,255,255,.10);
-      --shadow: 0 12px 42px rgba(0,0,0,.36);
-      --focus: #80a8ff;
-      --year1: #16233a;
-      --year2: #183122;
-      --year3: #382415;
-      --support: #9aa5b1;
-      --inconnu: #a4adba;
-    }
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      color: var(--text);
-      background:
-        radial-gradient(1200px 600px at 10% -10%, #b8cbff2e, transparent),
-        radial-gradient(1000px 500px at 100% 0, #ffd6b327, transparent),
-        var(--bg);
-      min-height: 100vh;
-    }
-    body::before {
-      content: "";
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      background-image: radial-gradient(rgba(120,120,140,.10) 0.7px, transparent 0.7px);
-      background-size: 3px 3px;
-      opacity: .22;
-    }
-    .app { max-width: 1400px; margin: 0 auto; padding: 20px; }
-    .glass {
-      background: var(--glass);
-      border: 1px solid var(--glass-border);
-      backdrop-filter: blur(14px);
-      border-radius: var(--radius);
-      box-shadow: var(--shadow);
-    }
-    .header { padding: 24px; margin-bottom: 18px; }
-    h1 { margin: 0; font-size: clamp(1.4rem, 3vw, 2.1rem); }
-    .subtitle { color: var(--muted); margin-top: 8px; }
-    .header-top { display: flex; gap: 14px; align-items: start; justify-content: space-between; flex-wrap: wrap; }
-    .theme-toggle { border: 0; background: var(--bg-alt); color: var(--text); border-radius: 999px; padding: 10px 14px; cursor: pointer; font-weight: 600; }
+html { scroll-behavior: smooth; }
 
-    .kpis { margin-top: 18px; display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); }
-    .kpi { padding: 16px; border-radius: 14px; background: linear-gradient(135deg, rgba(255,255,255,.35), rgba(255,255,255,.06)); border: 1px solid var(--glass-border); }
-    .kpi small { color: var(--muted); display: block; margin-bottom: 8px; }
-    .kpi strong { font-size: 1.55rem; }
+body {
+  background: var(--bg);
+  color: var(--paper);
+  font-family: var(--mono);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
 
-    .sticky { position: sticky; top: 8px; z-index: 10; padding: 16px; margin-bottom: 14px; }
-    .legends, .filters { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
-    .row { margin-bottom: 10px; }
-    .tag { border-radius: 999px; padding: 5px 10px; font-size: .82rem; border: 1px solid transparent; background: var(--bg-alt); }
-    .tag.year1 { background: var(--year1); }
-    .tag.year2 { background: var(--year2); }
-    .tag.year3 { background: var(--year3); }
-    .dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; margin-right: 6px; }
-    .i-major { background: var(--major); }
-    .i-fort { background: var(--fort); }
-    .i-moyen { background: var(--moyen); }
-    .i-support { background: var(--support); }
-    .i-inconnu { background: var(--inconnu); }
+/* Grain overlay */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 200px;
+  z-index: 9999;
+}
 
-    label { font-size: .88rem; color: var(--muted); }
-    select, input[type="text"] {
-      background: var(--bg-alt);
-      color: var(--text);
-      border: 1px solid var(--glass-border);
-      border-radius: 10px;
-      padding: 8px;
-      min-height: 38px;
-    }
-    .filter-group { display: grid; gap: 6px; }
-    .switch { display: inline-flex; gap: 8px; align-items: center; font-size: .9rem; }
+/* === HEADER === */
+#header {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  padding: 20px 32px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  border-bottom: 1px solid rgba(200,168,75,0.2);
+  background: linear-gradient(to bottom, rgba(10,12,16,0.98) 0%, rgba(10,12,16,0.85) 100%);
+  backdrop-filter: blur(20px);
+}
 
-    .actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
-    button.action { border: 0; background: linear-gradient(135deg, #4f7dff, #5ea9ff); color: white; border-radius: 12px; padding: 9px 12px; font-weight: 600; cursor: pointer; }
+.header-left { display: flex; flex-direction: column; gap: 4px; }
 
-    .timeline { margin-top: 16px; padding: 18px; overflow: hidden; }
-    .timeline-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; flex-wrap: wrap; }
-    .timeline-title { margin: 0; font-size: 1.1rem; }
-    .timeline-note { color: var(--muted); font-size: .92rem; }
-    .timeline-wrapper { overflow: auto; border: 1px solid var(--glass-border); border-radius: 14px; }
-    .year-band {
-      display: grid;
-      grid-template-columns: var(--label-col) repeat(36, var(--month-col));
-      position: sticky;
-      top: 0;
-      z-index: 2;
-      background: color-mix(in srgb, var(--bg-alt) 84%, transparent);
-      border-bottom: 1px solid var(--glass-border);
-    }
-    .year-band .year-label { padding: 10px 12px; font-size: .88rem; font-weight: 700; border-right: 1px solid var(--glass-border); }
-    .year-block { text-align: center; font-size: .82rem; padding: 10px 0; border-right: 1px solid var(--glass-border); font-weight: 600; }
-    .month-band {
-      display: grid;
-      grid-template-columns: var(--label-col) repeat(36, var(--month-col));
-      position: sticky;
-      top: 38px;
-      z-index: 2;
-      background: color-mix(in srgb, var(--bg-alt) 88%, transparent);
-      border-bottom: 1px solid var(--glass-border);
-    }
-    .month-band .month { padding: 8px 0; text-align: center; font-size: .72rem; color: var(--muted); border-right: 1px solid color-mix(in srgb, var(--glass-border) 65%, transparent); }
-    .rows { display: grid; }
-    .t-row {
-      display: grid;
-      grid-template-columns: var(--label-col) repeat(36, var(--month-col));
-      min-height: 52px;
-      border-bottom: 1px solid color-mix(in srgb, var(--glass-border) 75%, transparent);
-      position: relative;
-    }
-    .t-row:hover { background: color-mix(in srgb, var(--bg-alt) 40%, transparent); }
-    .initiative-label { padding: 10px 12px; display: flex; flex-direction: column; justify-content: center; gap: 4px; border-right: 1px solid var(--glass-border); }
-    .initiative-label strong { font-size: .86rem; }
-    .initiative-label small { color: var(--muted); font-size: .74rem; }
-    .month-cell { border-right: 1px dashed color-mix(in srgb, var(--glass-border) 45%, transparent); }
-    .bar {
-      position: absolute;
-      top: 8px;
-      height: 34px;
-      border-radius: 10px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 0 10px;
-      font-size: .73rem;
-      font-weight: 600;
-      border: 1px solid rgba(255,255,255,.28);
-      box-shadow: 0 10px 20px rgba(0,0,0,.14), inset 0 0 0 1px rgba(255,255,255,.12);
-      cursor: pointer;
-      backdrop-filter: blur(4px);
-    }
-    .bar strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .bar.critical { outline: 2px solid #ffd447; }
-    .bar-year1 { background: linear-gradient(135deg, #4f7dff, #6ca0ff); }
-    .bar-year2 { background: linear-gradient(135deg, #2c9750, #45b167); }
-    .bar-year3 { background: linear-gradient(135deg, #c76925, #dd8a44); }
+.logo-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
 
-    .kanban { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 14px; margin-top: 16px; }
-    .col { padding: 12px; border-radius: 16px; min-height: 280px; }
-    .col[data-year="Année 1"] { background: color-mix(in srgb, var(--year1) 75%, transparent); }
-    .col[data-year="Année 2"] { background: color-mix(in srgb, var(--year2) 75%, transparent); }
-    .col[data-year="Année 3"] { background: color-mix(in srgb, var(--year3) 75%, transparent); }
-    .cards { display: grid; gap: 12px; }
-    .card {
-      width: 100%;
-      text-align: left;
-      border: 1px solid var(--glass-border);
-      border-radius: 14px;
-      padding: 12px;
-      background: var(--glass);
-      color: var(--text);
-      cursor: pointer;
-      transition: transform .2s ease, box-shadow .2s ease;
-    }
-    .card:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
-    .card:focus-visible, button:focus-visible, select:focus-visible, input:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
-    .card h3 { margin: 0 0 10px; font-size: .98rem; }
-    .meta { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 7px; }
+.metro-emblem {
+  width: 40px; height: 40px;
+  border: 2px solid var(--gold);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--serif);
+  font-size: 1rem;
+  font-weight: 900;
+  color: var(--gold);
+  position: relative;
+  flex-shrink: 0;
+}
+.metro-emblem::before {
+  content: '';
+  position: absolute;
+  inset: 3px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(200,168,75,0.15), transparent);
+}
 
-    .critical {
-      border-color: color-mix(in srgb, #ffd447 60%, transparent);
-      box-shadow: inset 0 0 0 1px rgba(255,212,71,.4);
-    }
+h1 {
+  font-family: var(--serif);
+  font-size: clamp(1.1rem, 2vw, 1.5rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--paper);
+  line-height: 1;
+}
+.subtitle {
+  font-size: 0.68rem;
+  color: var(--gold-dim);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
 
-    dialog { border: 1px solid var(--glass-border); border-radius: 18px; max-width: 760px; width: calc(100% - 24px); background: var(--bg); color: var(--text); }
-    dialog::backdrop { background: rgba(10,16,30,.5); }
-    .modal-content { padding: 18px; }
-    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-    pre { background: var(--bg-alt); padding: 12px; border-radius: 12px; overflow: auto; }
+.header-controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
 
-    @media (max-width: 980px) {
-      .kanban { grid-template-columns: 1fr; }
-      .grid-2 { grid-template-columns: 1fr; }
-      .year-band,
-      .month-band,
-      .t-row { grid-template-columns: 210px repeat(36, 34px); }
-    }
-  </style>
+/* Custom search input */
+.search-wrap {
+  position: relative;
+}
+.search-wrap::before {
+  content: '⟳';
+  position: absolute;
+  left: 12px; top: 50%;
+  transform: translateY(-50%);
+  color: var(--gold-dim);
+  font-size: 0.8rem;
+  pointer-events: none;
+}
+#searchInput {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(200,168,75,0.25);
+  border-radius: 4px;
+  color: var(--paper);
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  padding: 8px 12px 8px 30px;
+  width: 200px;
+  letter-spacing: 0.05em;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+#searchInput:focus {
+  outline: none;
+  border-color: var(--gold);
+  box-shadow: 0 0 0 2px rgba(200,168,75,0.2);
+}
+#searchInput::placeholder { color: rgba(200,168,75,0.3); }
+
+/* Critical mode toggle */
+.critical-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--gold-dim);
+  border: 1px solid rgba(200,168,75,0.2);
+  border-radius: 4px;
+  padding: 7px 14px;
+  background: transparent;
+  transition: all 0.3s;
+  position: relative;
+  overflow: hidden;
+}
+.critical-toggle::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, rgba(200,168,75,0.08), transparent);
+  transform: translateX(-100%);
+  transition: transform 0.5s;
+}
+.critical-toggle:hover::before { transform: translateX(100%); }
+.critical-toggle.active {
+  border-color: var(--gold);
+  color: var(--gold);
+  box-shadow: 0 0 12px rgba(200,168,75,0.25), inset 0 0 12px rgba(200,168,75,0.05);
+}
+.critical-toggle .pulse {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--gold-dim);
+  transition: background 0.3s, box-shadow 0.3s;
+}
+.critical-toggle.active .pulse {
+  background: var(--gold);
+  box-shadow: 0 0 8px var(--gold), 0 0 16px rgba(200,168,75,0.5);
+  animation: pulseAnim 1.5s infinite;
+}
+@keyframes pulseAnim {
+  0%, 100% { box-shadow: 0 0 8px var(--gold), 0 0 16px rgba(200,168,75,0.5); }
+  50% { box-shadow: 0 0 4px var(--gold), 0 0 8px rgba(200,168,75,0.3); }
+}
+
+.export-btn {
+  background: transparent;
+  border: 1px solid rgba(200,168,75,0.25);
+  border-radius: 4px;
+  color: var(--gold-dim);
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 7px 12px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.export-btn:hover {
+  border-color: var(--gold);
+  color: var(--gold);
+}
+.export-btn:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+/* === LEGEND STRIP === */
+#legendStrip {
+  position: fixed;
+  top: 85px; left: 0; right: 0;
+  z-index: 99;
+  padding: 10px 32px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  border-bottom: 1px solid rgba(200,168,75,0.1);
+  background: rgba(10,12,16,0.92);
+  backdrop-filter: blur(10px);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+#legendStrip::-webkit-scrollbar { display: none; }
+
+.legend-line {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.65rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(245,240,232,0.5);
+  white-space: nowrap;
+  cursor: pointer;
+  padding: 3px 8px;
+  border-radius: 2px;
+  transition: color 0.2s, background 0.2s;
+}
+.legend-line:hover { color: var(--paper); background: rgba(255,255,255,0.05); }
+.legend-line.active { color: var(--paper); }
+.legend-line .line-swatch {
+  width: 24px; height: 3px;
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+
+.legend-sep {
+  width: 1px; height: 14px;
+  background: rgba(200,168,75,0.2);
+  flex-shrink: 0;
+}
+
+.impact-legend {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.65rem;
+  letter-spacing: 0.08em;
+  color: rgba(245,240,232,0.5);
+  white-space: nowrap;
+}
+.impact-shape {
+  width: 12px; height: 12px;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* === MAIN METRO MAP === */
+#mapContainer {
+  margin-top: 130px;
+  padding: 40px 32px 120px;
+  position: relative;
+  min-height: calc(100vh - 130px);
+  overflow: hidden;
+}
+
+/* Year zone backgrounds */
+.year-zone {
+  position: absolute;
+  top: 0; bottom: 0;
+  opacity: 0.025;
+  pointer-events: none;
+}
+.zone-y1 { left: 0; width: 33.33%; background: linear-gradient(to right, var(--neon-y1), transparent); }
+.zone-y2 { left: 33.33%; width: 33.33%; background: var(--neon-y2); opacity: 0.012; }
+.zone-y3 { left: 66.66%; right: 0; background: linear-gradient(to left, var(--neon-y3), transparent); opacity: 0.025; }
+
+.year-ruler {
+  display: flex;
+  position: absolute;
+  top: 0; left: 32px; right: 32px;
+  height: 40px;
+  pointer-events: none;
+}
+.year-segment {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--serif);
+  font-size: 0.65rem;
+  font-weight: 900;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  border-top: 1px solid;
+  padding-top: 8px;
+}
+.year-segment.y1 { color: var(--neon-y1); border-color: rgba(0,212,255,0.3); }
+.year-segment.y2 { color: var(--neon-y2); border-color: rgba(124,255,110,0.3); }
+.year-segment.y3 { color: var(--neon-y3); border-color: rgba(255,107,107,0.3); }
+
+/* METRO SVG CANVAS */
+#svgCanvas {
+  width: 100%;
+  display: block;
+  margin-top: 50px;
+  overflow: visible;
+}
+
+/* STATION NODES */
+.station-group { cursor: pointer; }
+.station-group:focus { outline: none; }
+.station-group:focus-visible .station-outer { stroke: #fff; stroke-width: 2; }
+
+.station-outer {
+  transition: r 0.25s cubic-bezier(.34,1.56,.64,1);
+}
+.station-group:hover .station-outer,
+.station-group.highlighted .station-outer {
+  r: 12;
+}
+.station-inner {
+  transition: all 0.25s;
+}
+
+.station-label-wrap {
+  pointer-events: none;
+}
+.station-label {
+  font-family: var(--mono);
+  font-size: 10px;
+  fill: rgba(245,240,232,0.75);
+  letter-spacing: 0.03em;
+  transition: fill 0.2s;
+}
+.station-group:hover .station-label,
+.station-group.highlighted .station-label {
+  fill: var(--paper);
+  font-weight: 500;
+}
+.station-duration {
+  font-family: var(--mono);
+  font-size: 8px;
+  fill: rgba(245,240,232,0.35);
+  letter-spacing: 0.05em;
+}
+.station-critical-star {
+  font-size: 9px;
+  fill: var(--gold);
+  filter: drop-shadow(0 0 4px rgba(200,168,75,0.7));
+}
+
+/* Rail lines */
+.rail-line {
+  fill: none;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: stroke-opacity 0.3s, stroke-width 0.3s;
+}
+.rail-line.dimmed { stroke-opacity: 0.08; }
+.rail-line.highlighted { stroke-width: 4; }
+
+/* Critical path glow */
+.critical-rail {
+  fill: none;
+  stroke: var(--gold);
+  stroke-width: 2;
+  stroke-dasharray: 6 4;
+  stroke-linecap: round;
+  opacity: 0;
+  transition: opacity 0.5s;
+  pointer-events: none;
+  filter: drop-shadow(0 0 6px rgba(200,168,75,0.8));
+}
+.critical-rail.visible { opacity: 1; }
+
+/* Transfer rings (where categories intersect) */
+.transfer-ring {
+  fill: none;
+  stroke: rgba(245,240,232,0.2);
+  stroke-width: 1.5;
+  transition: stroke 0.3s;
+}
+.station-group:hover .transfer-ring { stroke: rgba(245,240,232,0.5); }
+
+/* === YEAR DIVIDERS === */
+.year-divider {
+  stroke: rgba(200,168,75,0.15);
+  stroke-width: 1;
+  stroke-dasharray: 4 6;
+  pointer-events: none;
+}
+
+/* === DETAIL PANEL === */
+#detailPanel {
+  position: fixed;
+  top: 0; right: 0;
+  width: var(--panel-w);
+  height: 100vh;
+  z-index: 200;
+  transform: translateX(100%);
+  transition: transform 0.45s cubic-bezier(0.16,1,0.3,1);
+  overflow-y: auto;
+  background: var(--bg2);
+  border-left: 1px solid rgba(200,168,75,0.15);
+}
+#detailPanel.open { transform: translateX(0); }
+
+.panel-inner {
+  padding: 32px;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  position: relative;
+}
+
+.panel-close {
+  position: absolute;
+  top: 24px; right: 24px;
+  background: transparent;
+  border: 1px solid rgba(200,168,75,0.25);
+  color: var(--gold-dim);
+  width: 32px; height: 32px;
+  border-radius: 50%;
+  font-size: 1rem;
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  transition: all 0.2s;
+  font-family: var(--mono);
+}
+.panel-close:hover { border-color: var(--gold); color: var(--gold); }
+.panel-close:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+
+.panel-ticket {
+  background: rgba(200,168,75,0.04);
+  border: 1px solid rgba(200,168,75,0.15);
+  border-radius: 2px;
+  padding: 20px;
+  position: relative;
+  overflow: hidden;
+}
+.panel-ticket::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 4px;
+  background: var(--line-color, var(--gold));
+}
+
+.ticket-number {
+  font-size: 0.6rem;
+  letter-spacing: 0.25em;
+  color: var(--gold-dim);
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.ticket-title {
+  font-family: var(--serif);
+  font-size: 1.15rem;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--paper);
+  margin-bottom: 12px;
+}
+
+.ticket-meta-row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 8px;
+}
+
+.meta-chip {
+  font-size: 0.65rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border: 1px solid;
+  border-radius: 2px;
+  padding: 3px 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.chip-horizon { border-color: rgba(200,168,75,0.4); color: var(--gold); }
+.chip-cat { border-color: rgba(255,255,255,0.12); color: rgba(245,240,232,0.6); }
+.chip-critical { border-color: var(--gold); color: var(--gold); background: rgba(200,168,75,0.08); }
+
+.section-label {
+  font-size: 0.6rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--gold-dim);
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.section-label::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: rgba(200,168,75,0.15);
+}
+
+.impact-display {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.impact-visual {
+  width: 40px; height: 40px;
+  display: flex; align-items: center; justify-content: center;
+  position: relative;
+}
+
+.duration-bar-wrap {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.06);
+  border-radius: 2px;
+  height: 28px;
+  position: relative;
+  overflow: hidden;
+}
+.duration-bar-fill {
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  border-radius: 2px;
+  transition: width 0.6s cubic-bezier(0.16,1,0.3,1);
+  opacity: 0.7;
+}
+.duration-bar-label {
+  position: absolute;
+  right: 8px; top: 50%;
+  transform: translateY(-50%);
+  font-size: 0.7rem;
+  color: var(--paper);
+  letter-spacing: 0.05em;
+}
+.duration-bar-label2 {
+  position: absolute;
+  left: 8px; top: 50%;
+  transform: translateY(-50%);
+  font-size: 0.65rem;
+  color: rgba(245,240,232,0.4);
+  letter-spacing: 0.05em;
+}
+
+.lead-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.lead-item {
+  font-size: 0.72rem;
+  color: rgba(245,240,232,0.7);
+  padding: 8px 10px;
+  border-left: 2px solid rgba(200,168,75,0.3);
+  letter-spacing: 0.03em;
+  line-height: 1.4;
+}
+
+/* Backdrop */
+#backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.5);
+  backdrop-filter: blur(2px);
+  z-index: 199;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s;
+}
+#backdrop.visible { opacity: 1; pointer-events: all; }
+
+/* === FILTER PANEL === */
+#filterPanel {
+  position: fixed;
+  bottom: 32px; left: 50%;
+  transform: translateX(-50%);
+  z-index: 98;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  background: rgba(10,12,16,0.92);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(200,168,75,0.15);
+  border-radius: 40px;
+  padding: 6px 8px;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.5);
+}
+
+.filter-pill {
+  background: transparent;
+  border: none;
+  border-radius: 30px;
+  color: rgba(245,240,232,0.4);
+  font-family: var(--mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 6px 14px;
+  cursor: pointer;
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+.filter-pill:hover { color: var(--paper); background: rgba(255,255,255,0.06); }
+.filter-pill.active {
+  background: rgba(200,168,75,0.12);
+  color: var(--gold);
+  border: 1px solid rgba(200,168,75,0.3);
+}
+.filter-pill:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+.filter-divider {
+  width: 1px; height: 16px;
+  background: rgba(200,168,75,0.15);
+  flex-shrink: 0;
+  margin: 0 4px;
+}
+
+/* === KPI STRIP === */
+#kpiStrip {
+  position: fixed;
+  bottom: 95px; left: 50%;
+  transform: translateX(-50%);
+  z-index: 97;
+  display: flex;
+  gap: 24px;
+  pointer-events: none;
+}
+.kpi-item {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.kpi-value {
+  font-family: var(--serif);
+  font-size: 1.4rem;
+  font-weight: 900;
+  color: var(--gold);
+  line-height: 1;
+}
+.kpi-label {
+  font-size: 0.55rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(200,168,75,0.5);
+}
+
+/* === ANIMATIONS === */
+@keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes stationPop { 0% { transform: scale(0); } 70% { transform: scale(1.15); } 100% { transform: scale(1); } }
+
+.station-group {
+  animation: fadeIn 0.4s ease both;
+}
+
+/* Impact shapes */
+.shape-majeur { fill: #ff4444; filter: drop-shadow(0 0 4px rgba(255,68,68,0.6)); }
+.shape-fort { fill: #ff8c00; filter: drop-shadow(0 0 3px rgba(255,140,0,0.5)); }
+.shape-moyen { fill: #ffd700; }
+.shape-support { fill: rgba(245,240,232,0.3); }
+.shape-inconnu { fill: rgba(245,240,232,0.15); stroke: rgba(245,240,232,0.3); stroke-width: 1; }
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(200,168,75,0.3); border-radius: 2px; }
+
+/* Focus */
+*:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+
+/* Responsive */
+@media (max-width: 768px) {
+  #detailPanel { width: 100vw; }
+  #mapContainer { padding: 40px 12px 120px; }
+  #header { padding: 16px; }
+  #legendStrip { padding: 8px 16px; }
+  .header-controls { gap: 8px; }
+  #searchInput { width: 140px; }
+}
+</style>
 </head>
 <body>
-  <div class="app">
-    <header class="glass header">
-      <div class="header-top">
-        <div>
-          <h1>Roadmap – Discipline DevOps (3 ans)</h1>
-          <div class="subtitle">Catégories d’initiative • Référentiel LEAD@Thales • Impact • Chemin critique</div>
-        </div>
-        <button class="theme-toggle" id="themeToggle" aria-label="Basculer le thème clair/sombre">🌗 Thème</button>
-      </div>
-      <div class="kpis" id="kpis"></div>
-    </header>
 
-    <section class="glass sticky" aria-label="Filtres & Légendes">
-      <div class="row legends" id="impactLegend"></div>
-      <div class="row legends">
-        <span class="tag year1">Année 1</span><span class="tag year2">Année 2</span><span class="tag year3">Année 3</span>
-        <span class="tag">⭐ Chemin critique</span>
+<!-- Header -->
+<header id="header" role="banner">
+  <div class="header-left">
+    <div class="logo-badge">
+      <div class="metro-emblem" aria-hidden="true">M</div>
+      <div>
+        <h1>Roadmap DevOps</h1>
+        <div class="subtitle">Réseau stratégique · 3 ans · Discipline Thales</div>
       </div>
-      <div class="filters" id="filters"></div>
-      <div class="actions">
-        <button class="action" id="toggleCriticalMode">Mode chemin critique</button>
-        <button class="action" id="exportJson">Exporter JSON</button>
-        <button class="action" id="exportCsv">Exporter CSV</button>
-      </div>
-    </section>
-
-    <section id="timelineSection" class="glass timeline"></section>
-
-    <main class="kanban" id="kanban" aria-live="polite"></main>
+    </div>
   </div>
+  <div class="header-controls">
+    <div class="search-wrap">
+      <input id="searchInput" type="text" placeholder="Rechercher une station…" aria-label="Rechercher une initiative" autocomplete="off"/>
+    </div>
+    <button class="critical-toggle" id="criticalToggle" aria-pressed="false" aria-label="Activer le mode chemin critique">
+      <span class="pulse" aria-hidden="true"></span>
+      Chemin critique
+    </button>
+    <button class="export-btn" id="exportBtn" aria-label="Exporter en JSON">↓ Export</button>
+  </div>
+</header>
 
-  <dialog id="detailModal" aria-label="Détails initiative">
-    <div class="modal-content" id="modalContent"></div>
-  </dialog>
+<!-- Legend strip -->
+<nav id="legendStrip" aria-label="Légende des lignes et impacts"></nav>
 
-  <script>
-    const yamlRaw = `roadmap_devops:
+<!-- Map container -->
+<main id="mapContainer" aria-label="Plan de métro des initiatives DevOps">
+  <div class="year-zone zone-y1" aria-hidden="true"></div>
+  <div class="year-zone zone-y2" aria-hidden="true"></div>
+  <div class="year-zone zone-y3" aria-hidden="true"></div>
+  <div class="year-ruler" aria-hidden="true">
+    <div class="year-segment y1">Année 1</div>
+    <div class="year-segment y2">Année 2</div>
+    <div class="year-segment y3">Année 3</div>
+  </div>
+  <svg id="svgCanvas" role="img" aria-label="Carte des initiatives"></svg>
+</main>
 
-  - initiative: "Success stories internes (4 mois)"
-    categorie: "Gestion du changement"
-    lead_thales: ["Inspirer pour engager"]
-    impact: inconnu
-    horizon: "Année 1"
-    chemin_critique: false
-    duree_mois: 4
-    debut: "Y1-M02"
-    fin: "Y1-M05"
+<!-- KPI strip -->
+<div id="kpiStrip" aria-live="polite" aria-label="Métriques"></div>
 
-  - initiative: "Roadshow interne (3 mois)"
-    categorie: "Gestion du changement"
-    lead_thales: ["Inspirer pour engager", "Inclure"]
-    impact: inconnu
-    horizon: "Année 1"
-    chemin_critique: false
-    duree_mois: 3
-    debut: "Y1-M03"
-    fin: "Y1-M05"
+<!-- Filter bar -->
+<div id="filterPanel" role="toolbar" aria-label="Filtres par catégorie"></div>
 
-  - initiative: "Créer un Soft Centre of Excellence ou Chapter/Guild (4 mois)"
-    categorie: "Transverses"
-    lead_thales: ["Faire grandir les autres et soi-même", "Inclure"]
-    impact: inconnu
-    horizon: "Année 1"
-    chemin_critique: true
-    duree_mois: 4
-    debut: "Y1-M01"
-    fin: "Y1-M04"
+<!-- Backdrop -->
+<div id="backdrop" role="presentation"></div>
 
-  - initiative: "Création de contenu pour réseaux sociaux professionnels (6 mois)"
-    categorie: "Transverses"
-    lead_thales: ["Inspirer pour engager", "Imaginer le futur"]
-    impact: inconnu
-    horizon: "Année 2"
-    chemin_critique: false
-    duree_mois: 6
-    debut: "Y2-M03"
-    fin: "Y2-M08"
+<!-- Detail panel -->
+<aside id="detailPanel" aria-label="Détails de l'initiative" aria-hidden="true">
+  <div class="panel-inner" id="panelInner"></div>
+</aside>
 
-  - initiative: "Construction d'un kit générique DevOps pour les RAO (4 mois)"
-    categorie: "Développement business"
-    lead_thales: ["Proposer des solutions centrées sur l’utilisateur"]
-    impact: inconnu
-    horizon: "Année 1"
-    chemin_critique: false
-    duree_mois: 4
-    debut: "Y1-M04"
-    fin: "Y1-M07"
+<script>
+// ============================
+// DATA
+// ============================
+const INITIATIVES = [
+  { initiative:"Success stories internes (4 mois)", categorie:"Gestion du changement", lead_thales:["Inspirer pour engager"], impact:"inconnu", horizon:"Année 1", chemin_critique:false, duree_mois:4, debut:"Y1-M02", fin:"Y1-M05" },
+  { initiative:"Roadshow interne (3 mois)", categorie:"Gestion du changement", lead_thales:["Inspirer pour engager","Inclure"], impact:"inconnu", horizon:"Année 1", chemin_critique:false, duree_mois:3, debut:"Y1-M03", fin:"Y1-M05" },
+  { initiative:"Créer un Soft CoE ou Chapter/Guild (4 mois)", categorie:"Transverses", lead_thales:["Faire grandir les autres et soi-même","Inclure"], impact:"inconnu", horizon:"Année 1", chemin_critique:true, duree_mois:4, debut:"Y1-M01", fin:"Y1-M04" },
+  { initiative:"Création de contenu réseaux sociaux (6 mois)", categorie:"Transverses", lead_thales:["Inspirer pour engager","Imaginer le futur"], impact:"inconnu", horizon:"Année 2", chemin_critique:false, duree_mois:6, debut:"Y2-M03", fin:"Y2-M08" },
+  { initiative:"Kit générique DevOps pour RAO (4 mois)", categorie:"Développement business", lead_thales:["Proposer des solutions centrées sur l'utilisateur"], impact:"inconnu", horizon:"Année 1", chemin_critique:false, duree_mois:4, debut:"Y1-M04", fin:"Y1-M07" },
+  { initiative:"Templates de réponses techniques (3 mois)", categorie:"Développement business", lead_thales:["Proposer des solutions centrées sur l'utilisateur"], impact:"inconnu", horizon:"Année 1", chemin_critique:false, duree_mois:3, debut:"Y1-M05", fin:"Y1-M07" },
+  { initiative:"Modèles d'organisation projet DevOps (4 mois)", categorie:"Développement business", lead_thales:["Proposer des solutions centrées sur l'utilisateur","Agir avec agilité"], impact:"inconnu", horizon:"Année 1", chemin_critique:true, duree_mois:4, debut:"Y1-M03", fin:"Y1-M06" },
+  { initiative:"Standard d'argumentaire DevOps (3 mois)", categorie:"Développement business", lead_thales:["Proposer des solutions centrées sur l'utilisateur"], impact:"inconnu", horizon:"Année 1", chemin_critique:false, duree_mois:3, debut:"Y1-M06", fin:"Y1-M08" },
+  { initiative:"KPI différenciants (4 mois)", categorie:"Développement business", lead_thales:["Agir avec agilité"], impact:"inconnu", horizon:"Année 2", chemin_critique:false, duree_mois:4, debut:"Y2-M01", fin:"Y2-M04" },
+  { initiative:"Cas clients documentés (6 mois)", categorie:"Développement business", lead_thales:["Proposer des solutions centrées sur l'utilisateur"], impact:"inconnu", horizon:"Année 2", chemin_critique:false, duree_mois:6, debut:"Y2-M06", fin:"Y2-M11" },
+  { initiative:"Sessions de sensibilisation (4 mois)", categorie:"Développement des compétences", lead_thales:["Faire grandir les autres et soi-même"], impact:"inconnu", horizon:"Année 1", chemin_critique:false, duree_mois:4, debut:"Y1-M02", fin:"Y1-M05" },
+  { initiative:"Livre blanc DevOps (6 mois)", categorie:"Développement des compétences", lead_thales:["Imaginer le futur","Inspirer pour engager"], impact:"inconnu", horizon:"Année 3", chemin_critique:false, duree_mois:6, debut:"Y3-M03", fin:"Y3-M08" },
+  { initiative:"Identifier des coachs DevOps (4 mois)", categorie:"Développement des compétences", lead_thales:["Faire grandir les autres et soi-même"], impact:"inconnu", horizon:"Année 1", chemin_critique:true, duree_mois:4, debut:"Y1-M04", fin:"Y1-M07" },
+  { initiative:"Référentiel de compétences DevOps (5 mois)", categorie:"Développement des compétences", lead_thales:["Faire grandir les autres et soi-même"], impact:"inconnu", horizon:"Année 1", chemin_critique:true, duree_mois:5, debut:"Y1-M06", fin:"Y1-M10" },
+  { initiative:"Plan formation : sensibilisation / coaching / certifications (8 mois)", categorie:"Développement des compétences", lead_thales:["Faire grandir les autres et soi-même"], impact:"inconnu", horizon:"Année 2", chemin_critique:true, duree_mois:8, debut:"Y2-M02", fin:"Y2-M09" },
+  { initiative:"Noyau transverse : cadre, accompagnement, standards (4 mois)", categorie:"Communauté nationale", lead_thales:["Inclure","Faire grandir les autres et soi-même"], impact:"inconnu", horizon:"Année 1", chemin_critique:true, duree_mois:4, debut:"Y1-M02", fin:"Y1-M05" },
+  { initiative:"Outils communauté (email, Sphere, Wiki) (2 mois)", categorie:"Communauté nationale", lead_thales:["Inclure"], impact:"inconnu", horizon:"Année 1", chemin_critique:false, duree_mois:2, debut:"Y1-M03", fin:"Y1-M04" },
+  { initiative:"Kick-off communauté (2 mois)", categorie:"Communauté nationale", lead_thales:["Inspirer pour engager"], impact:"inconnu", horizon:"Année 1", chemin_critique:false, duree_mois:2, debut:"Y1-M05", fin:"Y1-M06" },
+  { initiative:"Nommer des correspondants locaux (5 mois)", categorie:"Communauté nationale", lead_thales:["Inclure","Faire grandir les autres et soi-même"], impact:"inconnu", horizon:"Année 2", chemin_critique:false, duree_mois:5, debut:"Y2-M04", fin:"Y2-M08" },
+  { initiative:"Cartographier les initiatives locales (3 mois)", categorie:"Communauté nationale", lead_thales:["Imaginer le futur"], impact:"inconnu", horizon:"Année 1", chemin_critique:false, duree_mois:3, debut:"Y1-M01", fin:"Y1-M03" },
+  { initiative:"Backlog de sujets communauté (2 mois)", categorie:"Communauté nationale", lead_thales:["Agir avec agilité"], impact:"inconnu", horizon:"Année 1", chemin_critique:false, duree_mois:2, debut:"Y1-M07", fin:"Y1-M08" },
+  { initiative:"Catalogue building blocks (6 mois)", categorie:"Industrialisation / Standardisation", lead_thales:["Proposer des solutions centrées sur l'utilisateur","Agir avec agilité"], impact:"inconnu", horizon:"Année 1", chemin_critique:true, duree_mois:6, debut:"Y1-M07", fin:"Y1-M12" },
+  { initiative:"Règles communes Golden Path (5 mois)", categorie:"Industrialisation / Standardisation", lead_thales:["Agir avec agilité"], impact:"inconnu", horizon:"Année 1", chemin_critique:true, duree_mois:5, debut:"Y1-M08", fin:"Y1-M12" },
+  { initiative:"Vision DevOps formalisée — charte (3 mois)", categorie:"Industrialisation / Standardisation", lead_thales:["Imaginer le futur","Inspirer pour engager"], impact:"inconnu", horizon:"Année 1", chemin_critique:true, duree_mois:3, debut:"Y1-M01", fin:"Y1-M03" },
+  { initiative:"Framework métriques transverse (5 mois)", categorie:"Industrialisation / Standardisation", lead_thales:["Agir avec agilité"], impact:"inconnu", horizon:"Année 2", chemin_critique:true, duree_mois:5, debut:"Y2-M01", fin:"Y2-M05" },
+  { initiative:"Benchmark interne DevOps (4 mois)", categorie:"Industrialisation / Standardisation", lead_thales:["Agir avec agilité"], impact:"inconnu", horizon:"Année 3", chemin_critique:false, duree_mois:4, debut:"Y3-M06", fin:"Y3-M09" },
+  { initiative:"Guidelines DevOps pour dossiers d'expertise (4 mois)", categorie:"Filière expertise", lead_thales:["Proposer des solutions centrées sur l'utilisateur"], impact:"inconnu", horizon:"Année 2", chemin_critique:false, duree_mois:4, debut:"Y2-M02", fin:"Y2-M05" },
+  { initiative:"Répertorier les experts DevOps (3 mois)", categorie:"Filière expertise", lead_thales:["Faire grandir les autres et soi-même"], impact:"inconnu", horizon:"Année 1", chemin_critique:false, duree_mois:3, debut:"Y1-M09", fin:"Y1-M11" },
+  { initiative:"Conseil sur les dossiers d'expertise (12 mois)", categorie:"Filière expertise", lead_thales:["Proposer des solutions centrées sur l'utilisateur"], impact:"inconnu", horizon:"Année 2", chemin_critique:false, duree_mois:12, debut:"Y2-M01", fin:"Y2-M12" },
+  { initiative:"Construction IDP interne (10 mois)", categorie:"Innover, préparer l'avenir", lead_thales:["Imaginer le futur","Agir avec agilité"], impact:"inconnu", horizon:"Année 2", chemin_critique:true, duree_mois:10, debut:"Y2-M03", fin:"Y2-M12" },
+  { initiative:"DevSecOps — intégrer la sécurité (6 mois)", categorie:"Innover, préparer l'avenir", lead_thales:["Agir avec agilité"], impact:"inconnu", horizon:"Année 2", chemin_critique:true, duree_mois:6, debut:"Y2-M06", fin:"Y2-M11" },
+  { initiative:"Scan sécurité standard (4 mois)", categorie:"Innover, préparer l'avenir", lead_thales:["Agir avec agilité"], impact:"inconnu", horizon:"Année 2", chemin_critique:false, duree_mois:4, debut:"Y2-M01", fin:"Y2-M04" },
+  { initiative:"Industrialisation plateforme DevOps (12 mois)", categorie:"Innover, préparer l'avenir", lead_thales:["Imaginer le futur","Agir avec agilité"], impact:"inconnu", horizon:"Année 3", chemin_critique:true, duree_mois:12, debut:"Y3-M01", fin:"Y3-M12" },
+  { initiative:"Self-service plateforme DevOps (8 mois)", categorie:"Innover, préparer l'avenir", lead_thales:["Proposer des solutions centrées sur l'utilisateur"], impact:"inconnu", horizon:"Année 3", chemin_critique:true, duree_mois:8, debut:"Y3-M04", fin:"Y3-M11" },
+  { initiative:"Catalogue de services plateforme (6 mois)", categorie:"Innover, préparer l'avenir", lead_thales:["Proposer des solutions centrées sur l'utilisateur"], impact:"inconnu", horizon:"Année 3", chemin_critique:false, duree_mois:6, debut:"Y3-M02", fin:"Y3-M07" },
+  { initiative:"Participation conférences / rayonnement (6 mois)", categorie:"Transverses", lead_thales:["Inspirer pour engager"], impact:"inconnu", horizon:"Année 3", chemin_critique:false, duree_mois:6, debut:"Y3-M07", fin:"Y3-M12" }
+];
 
-  - initiative: "Templates de réponses techniques (3 mois)"
-    categorie: "Développement business"
-    lead_thales: ["Proposer des solutions centrées sur l’utilisateur"]
-    impact: inconnu
-    horizon: "Année 1"
-    chemin_critique: false
-    duree_mois: 3
-    debut: "Y1-M05"
-    fin: "Y1-M07"
+// ============================
+// CONFIG
+// ============================
+const CATEGORIES = [...new Set(INITIATIVES.map(i => i.categorie))];
+const CAT_COLORS = [
+  '#3d9fff','#ff7043','#b39ddb','#4db6ac','#f06292','#81c784','#ffb74d','#e57373'
+];
+const CAT_COLOR_MAP = {};
+CATEGORIES.forEach((c, i) => CAT_COLOR_MAP[c] = CAT_COLORS[i % CAT_COLORS.length]);
 
-  - initiative: "Modèles d’organisation projet DevOps (4 mois)"
-    categorie: "Développement business"
-    lead_thales: ["Proposer des solutions centrées sur l’utilisateur", "Agir avec agilité"]
-    impact: inconnu
-    horizon: "Année 1"
-    chemin_critique: true
-    duree_mois: 4
-    debut: "Y1-M03"
-    fin: "Y1-M06"
+const IMPACT_CONF = {
+  majeur: { label:'MAJEUR', shapeType:'diamond', fill:'#ff4444' },
+  fort:   { label:'FORT',   shapeType:'triangle', fill:'#ff8c00' },
+  moyen:  { label:'MOYEN',  shapeType:'circle', fill:'#ffd700' },
+  support:{ label:'SUPPORT',shapeType:'square', fill:'rgba(245,240,232,0.3)' },
+  inconnu:{ label:'INCONNU',shapeType:'ring', fill:'none', stroke:'rgba(245,240,232,0.35)' }
+};
 
-  - initiative: "Standard d’argumentaire DevOps (3 mois)"
-    categorie: "Développement business"
-    lead_thales: ["Proposer des solutions centrées sur l’utilisateur"]
-    impact: inconnu
-    horizon: "Année 1"
-    chemin_critique: false
-    duree_mois: 3
-    debut: "Y1-M06"
-    fin: "Y1-M08"
+function normalizeImpact(v) {
+  const s = (v||'').toLowerCase();
+  if (s.includes('majeur') || s==='🔴') return 'majeur';
+  if (s.includes('fort') || s==='🟠') return 'fort';
+  if (s.includes('moyen') || s==='🟡') return 'moyen';
+  if (s.includes('support') || s==='⚪') return 'support';
+  return 'inconnu';
+}
 
-  - initiative: "KPI différenciants (4 mois)"
-    categorie: "Développement business"
-    lead_thales: ["Agir avec agilité"]
-    impact: inconnu
-    horizon: "Année 2"
-    chemin_critique: false
-    duree_mois: 4
-    debut: "Y2-M01"
-    fin: "Y2-M04"
+function parseMonth(str) {
+  const m = (str||'').match(/Y(\d+)-M(\d+)/i);
+  if (!m) return null;
+  return (Number(m[1])-1)*12 + Number(m[2]);
+}
 
-  - initiative: "Cas clients documentés (6 mois)"
-    categorie: "Développement business"
-    lead_thales: ["Proposer des solutions centrées sur l’utilisateur"]
-    impact: inconnu
-    horizon: "Année 2"
-    chemin_critique: false
-    duree_mois: 6
-    debut: "Y2-M06"
-    fin: "Y2-M11"
+// ============================
+// LAYOUT ENGINE — Metro style
+// ============================
+// Each category = a "line" with a horizontal rail
+// X = time (months 1-36), Y = line index (vertical spread)
+// Stations = initiatives on that line
+// Year dividers at month 12, 24
 
-  - initiative: "Reprendre les sessions de sensibilisation (4 mois)"
-    categorie: "Développement des compétences"
-    lead_thales: ["Faire grandir les autres et soi-même"]
-    impact: inconnu
-    horizon: "Année 1"
-    chemin_critique: false
-    duree_mois: 4
-    debut: "Y1-M02"
-    fin: "Y1-M05"
+const SVG_PAD_LEFT = 20;
+const SVG_PAD_RIGHT = 40;
+const SVG_PAD_TOP = 20;
+const LINE_HEIGHT = 72; // vertical spacing between lines
+const STATION_R = 8;
+const MONTHS_TOTAL = 36;
 
-  - initiative: "Capitaliser l'essentiel dans un livre blanc (6 mois)"
-    categorie: "Développement des compétences"
-    lead_thales: ["Imaginer le futur", "Inspirer pour engager"]
-    impact: inconnu
-    horizon: "Année 3"
-    chemin_critique: false
-    duree_mois: 6
-    debut: "Y3-M03"
-    fin: "Y3-M08"
+let state = {
+  criticalMode: false,
+  activeFilter: null,  // categorie filter
+  query: '',
+  selectedId: null
+};
 
-  - initiative: "Identifier des coachs DevOps (4 mois)"
-    categorie: "Développement des compétences"
-    lead_thales: ["Faire grandir les autres et soi-même"]
-    impact: inconnu
-    horizon: "Année 1"
-    chemin_critique: true
-    duree_mois: 4
-    debut: "Y1-M04"
-    fin: "Y1-M07"
+function getLayout() {
+  const svgEl = document.getElementById('svgCanvas');
+  const W = svgEl.parentElement.clientWidth - 64; // padding
+  const usableW = W - SVG_PAD_LEFT - SVG_PAD_RIGHT;
+  const xScale = m => SVG_PAD_LEFT + ((m - 1) / (MONTHS_TOTAL - 1)) * usableW;
 
-  - initiative: "Affiner le référentiel de compétences DevOps (5 mois)"
-    categorie: "Développement des compétences"
-    lead_thales: ["Faire grandir les autres et soi-même"]
-    impact: inconnu
-    horizon: "Année 1"
-    chemin_critique: true
-    duree_mois: 5
-    debut: "Y1-M06"
-    fin: "Y1-M10"
-
-  - initiative: "Plan formation : sensibilisation / coaching / certifications (8 mois)"
-    categorie: "Développement des compétences"
-    lead_thales: ["Faire grandir les autres et soi-même"]
-    impact: inconnu
-    horizon: "Année 2"
-    chemin_critique: true
-    duree_mois: 8
-    debut: "Y2-M02"
-    fin: "Y2-M09"
-
-  - initiative: "Créer un noyau transverse : cadre, accompagnement, standards (4 mois)"
-    categorie: "Communauté nationale"
-    lead_thales: ["Inclure", "Faire grandir les autres et soi-même"]
-    impact: inconnu
-    horizon: "Année 1"
-    chemin_critique: true
-    duree_mois: 4
-    debut: "Y1-M02"
-    fin: "Y1-M05"
-
-  - initiative: "Mettre en place les moyens et outils (email, diffusion, Sphere, Wiki) (2 mois)"
-    categorie: "Communauté nationale"
-    lead_thales: ["Inclure"]
-    impact: inconnu
-    horizon: "Année 1"
-    chemin_critique: false
-    duree_mois: 2
-    debut: "Y1-M03"
-    fin: "Y1-M04"
-
-  - initiative: "Kick-off de la communauté (2 mois)"
-    categorie: "Communauté nationale"
-    lead_thales: ["Inspirer pour engager"]
-    impact: inconnu
-    horizon: "Année 1"
-    chemin_critique: false
-    duree_mois: 2
-    debut: "Y1-M05"
-    fin: "Y1-M06"
-
-  - initiative: "Nommer des correspondants locaux (5 mois)"
-    categorie: "Communauté nationale"
-    lead_thales: ["Inclure", "Faire grandir les autres et soi-même"]
-    impact: inconnu
-    horizon: "Année 2"
-    chemin_critique: false
-    duree_mois: 5
-    debut: "Y2-M04"
-    fin: "Y2-M08"
-
-  - initiative: "Cartographier les initiatives locales (3 mois)"
-    categorie: "Communauté nationale"
-    lead_thales: ["Imaginer le futur"]
-    impact: inconnu
-    horizon: "Année 1"
-    chemin_critique: false
-    duree_mois: 3
-    debut: "Y1-M01"
-    fin: "Y1-M03"
-
-  - initiative: "Concevoir un backlog de sujets (2 mois)"
-    categorie: "Communauté nationale"
-    lead_thales: ["Agir avec agilité"]
-    impact: inconnu
-    horizon: "Année 1"
-    chemin_critique: false
-    duree_mois: 2
-    debut: "Y1-M07"
-    fin: "Y1-M08"
-
-  - initiative: "Construire un catalogue de building blocks (6 mois)"
-    categorie: "Industrialisation / Standardisation"
-    lead_thales: ["Proposer des solutions centrées sur l’utilisateur", "Agir avec agilité"]
-    impact: inconnu
-    horizon: "Année 1"
-    chemin_critique: true
-    duree_mois: 6
-    debut: "Y1-M07"
-    fin: "Y1-M12"
-
-  - initiative: "Règles communes minimales (Golden Path) (5 mois)"
-    categorie: "Industrialisation / Standardisation"
-    lead_thales: ["Agir avec agilité"]
-    impact: inconnu
-    horizon: "Année 1"
-    chemin_critique: true
-    duree_mois: 5
-    debut: "Y1-M08"
-    fin: "Y1-M12"
-
-  - initiative: "Vision DevOps formalisée (charte) (3 mois)"
-    categorie: "Industrialisation / Standardisation"
-    lead_thales: ["Imaginer le futur", "Inspirer pour engager"]
-    impact: inconnu
-    horizon: "Année 1"
-    chemin_critique: true
-    duree_mois: 3
-    debut: "Y1-M01"
-    fin: "Y1-M03"
-
-  - initiative: "Framework métriques transverse (5 mois)"
-    categorie: "Industrialisation / Standardisation"
-    lead_thales: ["Agir avec agilité"]
-    impact: inconnu
-    horizon: "Année 2"
-    chemin_critique: true
-    duree_mois: 5
-    debut: "Y2-M01"
-    fin: "Y2-M05"
-
-  - initiative: "Établir guidelines DevOps pour dossiers d'expertise (4 mois)"
-    categorie: "Filière expertise"
-    lead_thales: ["Proposer des solutions centrées sur l’utilisateur"]
-    impact: inconnu
-    horizon: "Année 2"
-    chemin_critique: false
-    duree_mois: 4
-    debut: "Y2-M02"
-    fin: "Y2-M05"
-
-  - initiative: "Répertorier les experts DevOps (3 mois)"
-    categorie: "Filière expertise"
-    lead_thales: ["Faire grandir les autres et soi-même"]
-    impact: inconnu
-    horizon: "Année 1"
-    chemin_critique: false
-    duree_mois: 3
-    debut: "Y1-M09"
-    fin: "Y1-M11"
-
-  - initiative: "Conseil sur les dossiers d'expertise (12 mois)"
-    categorie: "Filière expertise"
-    lead_thales: ["Proposer des solutions centrées sur l’utilisateur"]
-    impact: inconnu
-    horizon: "Année 2"
-    chemin_critique: false
-    duree_mois: 12
-    debut: "Y2-M01"
-    fin: "Y2-M12"
-
-  - initiative: "Construction d'une IDP interne (10 mois)"
-    categorie: "Innover, préparer l'avenir"
-    lead_thales: ["Imaginer le futur", "Agir avec agilité"]
-    impact: inconnu
-    horizon: "Année 2"
-    chemin_critique: true
-    duree_mois: 10
-    debut: "Y2-M03"
-    fin: "Y2-M12"
-
-  - initiative: "DevSecOps / intégrer la sécurité (6 mois)"
-    categorie: "Innover, préparer l'avenir"
-    lead_thales: ["Agir avec agilité"]
-    impact: inconnu
-    horizon: "Année 2"
-    chemin_critique: true
-    duree_mois: 6
-    debut: "Y2-M06"
-    fin: "Y2-M11"
-
-  - initiative: "Scan sécurité standard (4 mois)"
-    categorie: "Innover, préparer l'avenir"
-    lead_thales: ["Agir avec agilité"]
-    impact: inconnu
-    horizon: "Année 2"
-    chemin_critique: false
-    duree_mois: 4
-    debut: "Y2-M01"
-    fin: "Y2-M04"
-
-  - initiative: "Industrialisation plateforme DevOps (12 mois)"
-    categorie: "Innover, préparer l'avenir"
-    lead_thales: ["Imaginer le futur", "Agir avec agilité"]
-    impact: inconnu
-    horizon: "Année 3"
-    chemin_critique: true
-    duree_mois: 12
-    debut: "Y3-M01"
-    fin: "Y3-M12"
-
-  - initiative: "Self-service plateforme DevOps (8 mois)"
-    categorie: "Innover, préparer l'avenir"
-    lead_thales: ["Proposer des solutions centrées sur l’utilisateur"]
-    impact: inconnu
-    horizon: "Année 3"
-    chemin_critique: true
-    duree_mois: 8
-    debut: "Y3-M04"
-    fin: "Y3-M11"
-
-  - initiative: "Catalogue de services plateforme DevOps (6 mois)"
-    categorie: "Innover, préparer l'avenir"
-    lead_thales: ["Proposer des solutions centrées sur l’utilisateur"]
-    impact: inconnu
-    horizon: "Année 3"
-    chemin_critique: false
-    duree_mois: 6
-    debut: "Y3-M02"
-    fin: "Y3-M07"
-
-  - initiative: "Benchmark interne DevOps (4 mois)"
-    categorie: "Industrialisation / Standardisation"
-    lead_thales: ["Agir avec agilité"]
-    impact: inconnu
-    horizon: "Année 3"
-    chemin_critique: false
-    duree_mois: 4
-    debut: "Y3-M06"
-    fin: "Y3-M09"
-
-  - initiative: "Participation conférences / rayonnement DevOps (6 mois)"
-    categorie: "Transverses"
-    lead_thales: ["Inspirer pour engager"]
-    impact: inconnu
-    horizon: "Année 3"
-    chemin_critique: false
-    duree_mois: 6
-    debut: "Y3-M07"
-    fin: "Y3-M12"`;
-
-    const IMPACT_ORDER = { MAJEUR: 0, FORT: 1, MOYEN: 2, SUPPORT: 3, INCONNU: 4 };
-    const impactLegend = {
-      MAJEUR: { emoji: '🔴', className: 'i-major' },
-      FORT: { emoji: '🟠', className: 'i-fort' },
-      MOYEN: { emoji: '🟡', className: 'i-moyen' },
-      SUPPORT: { emoji: '⚪', className: 'i-support' },
-      INCONNU: { emoji: '❔', className: 'i-inconnu' }
-    };
-
-    const state = { criticalMode: false, query: '', onlyCritical: false, selected: { categorie: new Set(), lead_thales: new Set(), impact: new Set(), horizon: new Set() } };
-    const TOTAL_MONTHS = 36;
-    const GRID_LABEL_WIDTH = 270;
-    const GRID_MONTH_WIDTH = 42;
-
-    function parseRoadmap(yaml) {
-      const lines = yaml.split('\n');
-      const entries = [];
-      let current = null;
-      for (const lineRaw of lines) {
-        const line = lineRaw.trim();
-        if (line.startsWith('- initiative:')) {
-          if (current) entries.push(current);
-          current = { initiative: val(line), lead_thales: [] };
-        } else if (!current || !line) {
-          continue;
-        } else if (line.startsWith('categorie:')) current.categorie = val(line);
-        else if (line.startsWith('lead_thales:')) {
-          current.lead_thales = val(line).replace(/^\[/, '').replace(/\]$/, '').split(',').map(v => v.trim().replace(/^"|"$/g, '')).filter(Boolean);
-        }
-        else if (line.startsWith('impact:')) current.impact = val(line);
-        else if (line.startsWith('horizon:')) current.horizon = val(line);
-        else if (line.startsWith('chemin_critique:')) current.chemin_critique = val(line) === 'true';
-        else if (line.startsWith('duree_mois:')) current.duree_mois = Number(val(line));
-        else if (line.startsWith('debut:')) current.debut = val(line);
-        else if (line.startsWith('fin:')) current.fin = val(line);
-      }
-      if (current) entries.push(current);
-      return entries.map(normalize);
-    }
-
-    function val(line) {
-      return line.split(':').slice(1).join(':').trim().replace(/^"|"$/g, '');
-    }
-
-    function normalize(item) {
-      const m = item.initiative.match(/\((\d+)\s+mois\)/i);
-      const duration_months = m ? Number(m[1]) : null;
+  const lines = CATEGORIES.map((cat, lineIdx) => {
+    const y = SVG_PAD_TOP + lineIdx * LINE_HEIGHT;
+    const inits = INITIATIVES.filter(i => i.categorie === cat);
+    const stations = inits.map(ini => {
+      const startM = parseMonth(ini.debut);
+      const endM = parseMonth(ini.fin);
+      const midM = startM !== null && endM !== null ? (startM + endM) / 2 : null;
       return {
-        raw: { ...item },
-        ...item,
-        duration_months,
-        impact_normalized: normalizeImpact(item.impact),
+        ...ini,
+        impact_norm: normalizeImpact(ini.impact),
+        x: midM !== null ? xScale(midM) : null,
+        x1: startM !== null ? xScale(startM) : null,
+        x2: endM !== null ? xScale(endM) : null,
+        y
       };
+    }).filter(s => s.x !== null);
+    stations.sort((a,b) => a.x - b.x);
+    return { cat, color: CAT_COLOR_MAP[cat], y, stations };
+  });
+
+  const svgH = SVG_PAD_TOP + (CATEGORIES.length - 1) * LINE_HEIGHT + 80;
+  return { lines, xScale, W, svgH };
+}
+
+// ============================
+// RENDER
+// ============================
+function render() {
+  const svg = document.getElementById('svgCanvas');
+  const layout = getLayout();
+  svg.setAttribute('viewBox', `0 0 ${layout.W} ${layout.svgH}`);
+  svg.setAttribute('height', layout.svgH);
+  svg.innerHTML = '';
+
+  const defs = svgEl('defs');
+
+  // Glow filter
+  const fGlow = svgEl('filter', {id:'glow', x:'-30%', y:'-30%', width:'160%', height:'160%'});
+  const feBlur = svgEl('feGaussianBlur', {stdDeviation:'3', result:'coloredBlur'});
+  const feMerge = svgEl('feMerge');
+  feMerge.appendChild(svgEl('feMergeNode', {in:'coloredBlur'}));
+  feMerge.appendChild(svgEl('feMergeNode', {in:'SourceGraphic'}));
+  fGlow.appendChild(feBlur);
+  fGlow.appendChild(feMerge);
+  defs.appendChild(fGlow);
+
+  // Gold glow filter
+  const fGold = svgEl('filter', {id:'goldGlow', x:'-50%', y:'-50%', width:'200%', height:'200%'});
+  const feBlurG = svgEl('feGaussianBlur', {in:'SourceGraphic', stdDeviation:'4', result:'blur'});
+  const feMergeG = svgEl('feMerge');
+  const feColorMatrix = svgEl('feColorMatrix', {type:'matrix', values:'1 0.5 0 0 0.6  0.5 0.3 0 0 0.2  0 0 0 0 0  0 0 0 18 -7', in:'blur', result:'gold'});
+  const feMergeG2 = svgEl('feMerge');
+  feMergeG2.appendChild(svgEl('feMergeNode', {in:'gold'}));
+  feMergeG2.appendChild(svgEl('feMergeNode', {in:'SourceGraphic'}));
+  fGold.appendChild(feBlurG);
+  fGold.appendChild(feColorMatrix);
+  fGold.appendChild(feMergeG2);
+  defs.appendChild(fGold);
+
+  svg.appendChild(defs);
+
+  // Year dividers
+  [12, 24].forEach(m => {
+    const x = layout.xScale(m + 0.5);
+    svg.appendChild(svgEl('line', {
+      x1: x, y1: 0, x2: x, y2: layout.svgH,
+      class: 'year-divider'
+    }));
+  });
+
+  // Critical path overlay (dashed spine connecting critical stations chronologically)
+  const criticals = INITIATIVES.filter(i => i.chemin_critique).map(ini => {
+    const sm = parseMonth(ini.debut);
+    const em = parseMonth(ini.fin);
+    const lineIdx = CATEGORIES.indexOf(ini.categorie);
+    if (sm === null || lineIdx < 0) return null;
+    return {
+      x: layout.xScale((sm + em) / 2),
+      y: SVG_PAD_TOP + lineIdx * LINE_HEIGHT,
+      ini
+    };
+  }).filter(Boolean).sort((a,b) => a.x - b.x);
+
+  if (criticals.length > 1) {
+    let d = `M ${criticals[0].x} ${criticals[0].y}`;
+    for (let i = 1; i < criticals.length; i++) {
+      const prev = criticals[i-1];
+      const curr = criticals[i];
+      const mx = (prev.x + curr.x) / 2;
+      d += ` C ${mx} ${prev.y} ${mx} ${curr.y} ${curr.x} ${curr.y}`;
+    }
+    const critPath = svgEl('path', {d, class:'critical-rail', id:'criticalRail'});
+    svg.appendChild(critPath);
+  }
+
+  // Draw lines and stations
+  layout.lines.forEach((line, lineIdx) => {
+    const isDimmed = state.activeFilter && state.activeFilter !== line.cat;
+    const opacity = isDimmed ? 0.06 : 1;
+
+    // Rail line (horizontal bar through all stations)
+    if (line.stations.length > 0) {
+      const xs = line.stations.map(s => s.x);
+      const x1 = Math.min(...xs);
+      const x2 = Math.max(...xs);
+
+      // Extended rail
+      const rail = svgEl('line', {
+        x1: Math.max(SVG_PAD_LEFT, x1 - 30),
+        y1: line.y,
+        x2: Math.min(layout.W - SVG_PAD_RIGHT, x2 + 30),
+        y2: line.y,
+        class: 'rail-line',
+        stroke: line.color,
+        'stroke-opacity': isDimmed ? 0.06 : 0.5,
+        style: `transition: stroke-opacity 0.3s;`
+      });
+      svg.appendChild(rail);
     }
 
-    function normalizeImpact(raw) {
-      const v = (raw || '').toLowerCase().trim();
-      if (v === '🔴') return 'MAJEUR';
-      if (v === '🟠') return 'FORT';
-      if (v === '🟡') return 'MOYEN';
-      if (v === '⚪') return 'SUPPORT';
-      if (v === 'inconnu' || !v) return 'INCONNU';
-      if (v.includes('majeur')) return 'MAJEUR';
-      if (v.includes('fort')) return 'FORT';
-      if (v.includes('moyen')) return 'MOYEN';
-      if (v.includes('support')) return 'SUPPORT';
-      return 'INCONNU';
+    // Category label on left
+    if (!isDimmed) {
+      const label = svgEl('text', {
+        x: SVG_PAD_LEFT - 6,
+        y: line.y + 4,
+        'text-anchor': 'end',
+        fill: line.color,
+        'font-family': 'DM Mono, monospace',
+        'font-size': '8',
+        opacity: '0.7',
+        'letter-spacing': '0.05em'
+      });
+      // Abbreviated category name
+      const abbrev = line.cat.length > 22 ? line.cat.slice(0, 20)+'…' : line.cat;
+      label.textContent = abbrev;
+      svg.appendChild(label);
     }
 
-    const initiatives = parseRoadmap(yamlRaw);
+    // Stations
+    line.stations.forEach((st, si) => {
+      const filtered = state.query && !st.initiative.toLowerCase().includes(state.query);
+      if (filtered) return;
+      if (state.criticalMode && !st.chemin_critique) return;
 
-    function setup() {
-      renderLegends();
-      renderFilters();
-      document.getElementById('themeToggle').onclick = () => {
-        document.documentElement.dataset.theme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
-      };
-      document.getElementById('toggleCriticalMode').onclick = () => { state.criticalMode = !state.criticalMode; render(); };
-      document.getElementById('exportJson').onclick = exportJson;
-      document.getElementById('exportCsv').onclick = exportCsv;
-      render();
-    }
+      const group = svgEl('g', {
+        class: 'station-group',
+        tabindex: '0',
+        role: 'button',
+        'aria-label': st.initiative,
+        style: `opacity: ${isDimmed ? 0.05 : 1}; animation-delay: ${(lineIdx * 3 + si) * 30}ms;`
+      });
 
-    function renderLegends() {
-      const el = document.getElementById('impactLegend');
-      el.innerHTML = Object.entries(impactLegend).map(([k, v]) => `<span class="tag"><span class="dot ${v.className}"></span>${v.emoji} ${k}</span>`).join('');
-    }
-
-    function unique(field) {
-      return [...new Set(initiatives.flatMap(i => field === 'lead_thales' ? i.lead_thales : i[field]))];
-    }
-
-    function makeMulti(name, options) {
-      return `<div class="filter-group"><label for="f-${name}">${name}</label><select id="f-${name}" multiple aria-label="Filtre ${name}">${options.map(v => `<option value="${v}">${v}</option>`).join('')}</select></div>`;
-    }
-
-    function renderFilters() {
-      const host = document.getElementById('filters');
-      host.innerHTML = [
-        makeMulti('categorie', unique('categorie')),
-        makeMulti('lead_thales', unique('lead_thales')),
-        makeMulti('impact', ['MAJEUR','FORT','MOYEN','SUPPORT','INCONNU']),
-        makeMulti('horizon', ['Année 1','Année 2','Année 3']),
-        `<div class="filter-group"><label for="q">Recherche initiative</label><input id="q" type="text" placeholder="Rechercher..." aria-label="Recherche texte initiative"></div>`,
-        `<label class="switch"><input type="checkbox" id="onlyCritical"> Uniquement chemin critique</label>`
-      ].join('');
-
-      ['categorie','lead_thales','impact','horizon'].forEach(f => {
-        const select = document.getElementById(`f-${f}`);
-        select.addEventListener('change', () => {
-          state.selected[f] = new Set([...select.selectedOptions].map(o => o.value));
-          render();
+      // Duration bar (horizontal extent)
+      if (st.x1 && st.x2 && st.x2 - st.x1 > 4) {
+        const dur = svgEl('rect', {
+          x: st.x1, y: line.y - 2,
+          width: st.x2 - st.x1, height: 4,
+          rx: 2,
+          fill: line.color,
+          opacity: '0.2'
         });
+        group.appendChild(dur);
+      }
+
+      // Transfer ring for critical
+      if (st.chemin_critique) {
+        const ring = svgEl('circle', {cx: st.x, cy: line.y, r: 15, class:'transfer-ring'});
+        group.appendChild(ring);
+      }
+
+      // Outer station circle
+      const outer = svgEl('circle', {
+        cx: st.x, cy: line.y, r: STATION_R,
+        fill: line.color,
+        class: 'station-outer',
+        'stroke-width': st.chemin_critique ? 2 : 1,
+        stroke: st.chemin_critique ? '#c8a84b' : 'rgba(245,240,232,0.2)'
       });
-      document.getElementById('q').addEventListener('input', (e) => { state.query = e.target.value.toLowerCase(); render(); });
-      document.getElementById('onlyCritical').addEventListener('change', (e) => { state.onlyCritical = e.target.checked; render(); });
-    }
+      group.appendChild(outer);
 
-    function filtered() {
-      return initiatives.filter(i => {
-        if (state.onlyCritical && !i.chemin_critique) return false;
-        if (state.query && !i.initiative.toLowerCase().includes(state.query)) return false;
-        if (state.selected.categorie.size && !state.selected.categorie.has(i.categorie)) return false;
-        if (state.selected.impact.size && !state.selected.impact.has(i.impact_normalized)) return false;
-        if (state.selected.horizon.size && !state.selected.horizon.has(i.horizon)) return false;
-        if (state.selected.lead_thales.size && !i.lead_thales.some(v => state.selected.lead_thales.has(v))) return false;
-        return true;
+      // Inner impact shape
+      const impCfg = IMPACT_CONF[st.impact_norm];
+      appendImpactShape(group, st.x, line.y, st.impact_norm, impCfg);
+
+      // Critical star
+      if (st.chemin_critique) {
+        const star = svgEl('text', {
+          x: st.x + STATION_R + 2, y: line.y - STATION_R,
+          class: 'station-critical-star',
+          'text-anchor': 'start'
+        });
+        star.textContent = '★';
+        group.appendChild(star);
+      }
+
+      // Label (toggle above/below alternating)
+      const labelY = si % 2 === 0 ? line.y - STATION_R - 14 : line.y + STATION_R + 20;
+      const labelAnchor = st.x > layout.W * 0.75 ? 'end' : st.x < layout.W * 0.25 ? 'start' : 'middle';
+
+      const labelWrap = svgEl('g', {class:'station-label-wrap'});
+      const lbl = svgEl('text', {
+        x: st.x,
+        y: labelY,
+        'text-anchor': labelAnchor,
+        class: 'station-label'
       });
-    }
 
-    function sorter(a, b) {
-      if (a.chemin_critique !== b.chemin_critique) return Number(b.chemin_critique) - Number(a.chemin_critique);
-      const impactDiff = IMPACT_ORDER[a.impact_normalized] - IMPACT_ORDER[b.impact_normalized];
-      if (impactDiff) return impactDiff;
-      if (a.duration_months === null && b.duration_months === null) return 0;
-      if (a.duration_months === null) return 1;
-      if (b.duration_months === null) return -1;
-      return b.duration_months - a.duration_months;
-    }
+      // Truncate label
+      const shortName = st.initiative.replace(/\s*\(\d+\s+mois\)/, '');
+      const maxChars = 28;
+      lbl.textContent = shortName.length > maxChars ? shortName.slice(0, maxChars-1)+'…' : shortName;
+      labelWrap.appendChild(lbl);
 
-    function metrics(items) {
-      const critical = items.filter(i => i.chemin_critique);
-      const criticalDuration = critical.reduce((acc, i) => acc + (i.duration_months ?? 0), 0);
-      return { total: items.length, critical: critical.length, criticalDuration };
-    }
+      // Duration stamp
+      const dStamp = svgEl('text', {
+        x: st.x,
+        y: si % 2 === 0 ? labelY - 10 : labelY + 10,
+        'text-anchor': labelAnchor,
+        class: 'station-duration'
+      });
+      dStamp.textContent = `${st.duree_mois}M`;
+      labelWrap.appendChild(dStamp);
 
-    function render() {
-      const items = filtered();
-      const m = metrics(items);
-      document.getElementById('kpis').innerHTML = `
-      <article class="kpi"><small>#initiatives</small><strong>${m.total}</strong></article>
-      <article class="kpi"><small>#chemin critique</small><strong>${m.critical}</strong></article>
-      <article class="kpi"><small>durée totale chemin critique</small><strong>${m.criticalDuration} mois</strong></article>`;
+      group.appendChild(labelWrap);
 
-      const years = ['Année 1','Année 2','Année 3'];
-      const board = document.getElementById('kanban');
-      board.innerHTML = years.map(year => {
-        const cards = items.filter(i => i.horizon === year).sort(sorter).map(card).join('');
-        return `<section class="col" data-year="${year}"><h2>${year}</h2><div class="cards">${cards || '<p>Aucune initiative.</p>'}</div></section>`;
-      }).join('');
+      group.addEventListener('click', () => openPanel(st));
+      group.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openPanel(st); } });
 
-      board.querySelectorAll('.card').forEach(btn => btn.addEventListener('click', () => openModal(items.find(i => i.initiative === btn.dataset.id))));
-      renderTimeline(items);
-    }
+      svg.appendChild(group);
+    });
+  });
 
-    function card(i) {
-      const imp = impactLegend[i.impact_normalized];
-      const duration = i.duration_months !== null ? `${i.duration_months} mois` : 'Je ne sais pas';
-      const yearClass = i.horizon === 'Année 1' ? 'year1' : i.horizon === 'Année 2' ? 'year2' : 'year3';
-      return `<button class="card ${i.chemin_critique ? 'critical' : ''}" data-id="${i.initiative}" aria-label="Détails ${i.initiative}">
-        <h3>${i.initiative} ${i.chemin_critique ? '⭐' : ''}</h3>
-        <div class="meta"><span class="tag">${i.categorie}</span><span class="tag ${yearClass}">${i.horizon}</span></div>
-        <div class="meta">${i.lead_thales.map(l => `<span class="tag">${l}</span>`).join('')}</div>
-        <div class="meta"><span class="tag"><span class="dot ${imp.className}"></span>${imp.emoji} ${i.impact_normalized}</span><span class="tag">Durée: ${duration}</span></div>
-      </button>`;
-    }
+  // Update critical rail visibility
+  const cr = document.getElementById('criticalRail');
+  if (cr) {
+    cr.classList.toggle('visible', state.criticalMode);
+    if (state.criticalMode) cr.setAttribute('filter', 'url(#goldGlow)');
+    else cr.removeAttribute('filter');
+  }
 
-    function parseIndex(period) {
-      const match = (period || '').match(/^Y(\d+)-M(\d{2})$/i);
-      if (!match) return null;
-      const year = Number(match[1]);
-      const month = Number(match[2]);
-      return (year - 1) * 12 + month;
-    }
+  updateKPIs();
+}
 
-    function monthLabel(idx) {
-      const y = Math.ceil(idx / 12);
-      const m = idx - (y - 1) * 12;
-      return `Y${y}-M${String(m).padStart(2, '0')}`;
-    }
+function appendImpactShape(parent, cx, cy, impact, cfg) {
+  let el;
+  const s = 4;
+  switch (impact) {
+    case 'majeur':
+      el = svgEl('polygon', {
+        points: `${cx},${cy-s} ${cx+s},${cy} ${cx},${cy+s} ${cx-s},${cy}`,
+        class: 'shape-majeur'
+      });
+      break;
+    case 'fort':
+      el = svgEl('polygon', {
+        points: `${cx},${cy-s} ${cx+s*0.87},${cy+s*0.5} ${cx-s*0.87},${cy+s*0.5}`,
+        class: 'shape-fort'
+      });
+      break;
+    case 'moyen':
+      el = svgEl('circle', {cx, cy, r: s*0.7, class:'shape-moyen'});
+      break;
+    case 'support':
+      el = svgEl('rect', {x: cx-s*0.7, y: cy-s*0.7, width: s*1.4, height: s*1.4, class:'shape-support'});
+      break;
+    default:
+      el = svgEl('circle', {cx, cy, r: s*0.7, class:'shape-inconnu'});
+  }
+  parent.appendChild(el);
+}
 
-    function renderTimeline(items) {
-      const el = document.getElementById('timelineSection');
-      const sorted = [...items].sort((a, b) => (parseIndex(a.debut) ?? 999) - (parseIndex(b.debut) ?? 999) || sorter(a, b));
-      const displayed = state.criticalMode ? sorted.filter(i => i.chemin_critique) : sorted;
-      const months = Array.from({ length: TOTAL_MONTHS }, (_, i) => i + 1);
+function svgEl(tag, attrs = {}) {
+  const el = document.createElementNS('http://www.w3.org/2000/svg', tag);
+  for (const [k,v] of Object.entries(attrs)) el.setAttribute(k, v);
+  return el;
+}
 
-      const yearBand = `<div class="year-band"><div class="year-label">Initiative</div><div class="year-block" style="grid-column: span 12; background: var(--year1)">Année 1</div><div class="year-block" style="grid-column: span 12; background: var(--year2)">Année 2</div><div class="year-block" style="grid-column: span 12; background: var(--year3)">Année 3</div></div>`;
-      const monthBand = `<div class="month-band"><div class="year-label">Fenêtre: Y1-M01 → Y3-M12</div>${months.map(m => `<div class="month">${monthLabel(m).split('-')[1]}</div>`).join('')}</div>`;
+// ============================
+// LEGEND STRIP
+// ============================
+function renderLegend() {
+  const strip = document.getElementById('legendStrip');
+  strip.innerHTML = '';
 
-      const rows = displayed.map(i => {
-        const start = parseIndex(i.debut);
-        const end = parseIndex(i.fin);
-        if (!start || !end) return '';
-        const left = GRID_LABEL_WIDTH + (start - 1) * GRID_MONTH_WIDTH;
-        const width = Math.max(GRID_MONTH_WIDTH, (end - start + 1) * GRID_MONTH_WIDTH - 4);
-        const yClass = i.horizon === 'Année 1' ? 'bar-year1' : i.horizon === 'Année 2' ? 'bar-year2' : 'bar-year3';
-        return `<div class="t-row">
-          <div class="initiative-label">
-            <strong>${i.initiative}</strong>
-            <small>${i.categorie} • ${i.debut} → ${i.fin}</small>
-          </div>
-          ${months.map(() => '<div class="month-cell"></div>').join('')}
-          <button class="bar ${yClass} ${i.chemin_critique ? 'critical' : ''}" style="left:${left}px; width:${width}px" data-id="${i.initiative}" aria-label="Détails ${i.initiative}">
-            <strong>${i.chemin_critique ? '⭐ ' : ''}${i.initiative}</strong>
-            <span>${i.duree_mois}m</span>
-          </button>
-        </div>`;
-      }).join('');
+  CATEGORIES.forEach(cat => {
+    const color = CAT_COLOR_MAP[cat];
+    const item = document.createElement('button');
+    item.className = 'legend-line' + (state.activeFilter === cat ? ' active' : '');
+    item.setAttribute('aria-pressed', state.activeFilter === cat ? 'true' : 'false');
+    item.setAttribute('aria-label', `Filtrer par ${cat}`);
 
-      el.innerHTML = `<div class="timeline-head"><h2 class="timeline-title">Timeline premium ${state.criticalMode ? '• Chemin critique' : '• Vue complète'}</h2><span class="timeline-note">Barres positionnées à partir de <strong>debut</strong> et <strong>fin</strong>.</span></div><div class="timeline-wrapper">${yearBand}${monthBand}<div class="rows">${rows || '<p style="padding:12px">Aucune initiative.</p>'}</div></div>`;
-      el.querySelectorAll('.bar').forEach(btn => btn.addEventListener('click', () => openModal(items.find(i => i.initiative === btn.dataset.id))));
-    }
+    const swatch = document.createElement('span');
+    swatch.className = 'line-swatch';
+    swatch.style.background = color;
 
-    function openModal(i) {
-      if (!i) return;
-      const modal = document.getElementById('detailModal');
-      const miroText = `Initiative: ${i.initiative}\nCatégorie: ${i.categorie}\nLEAD@Thales: ${i.lead_thales.join(', ')}\nImpact: ${i.impact_normalized}\nHorizon: ${i.horizon}\nChemin critique: ${i.chemin_critique}\nDurée: ${i.duration_months ?? 'Je ne sais pas'}`;
-      const yaml = `- initiative: "${i.raw.initiative}"\n  categorie: "${i.raw.categorie}"\n  lead_thales: [${i.raw.lead_thales.map(v=>`"${v}"`).join(', ')}]\n  impact: ${i.raw.impact}\n  horizon: "${i.raw.horizon}"\n  chemin_critique: ${i.raw.chemin_critique}\n  duree_mois: ${i.raw.duree_mois}\n  debut: "${i.raw.debut}"\n  fin: "${i.raw.fin}"`;
-      document.getElementById('modalContent').innerHTML = `
-        <h3>${i.initiative}</h3>
-        <div class="grid-2">
-          <div><h4>Champs bruts</h4><pre>${escapeHtml(JSON.stringify(i.raw, null, 2))}</pre></div>
-          <div><h4>Champs normalisés</h4><pre>${escapeHtml(JSON.stringify({ impact_normalized: i.impact_normalized, duration_months: i.duration_months, horizon: i.horizon, chemin_critique: i.chemin_critique }, null, 2))}</pre></div>
+    item.appendChild(swatch);
+    item.appendChild(document.createTextNode(cat));
+    item.onclick = () => {
+      state.activeFilter = state.activeFilter === cat ? null : cat;
+      renderLegend();
+      render();
+      renderFilterPills();
+    };
+    strip.appendChild(item);
+  });
+
+  strip.appendChild(document.createElement('span')).className = 'legend-sep';
+
+  const impactItems = [
+    ['diamond', '#ff4444', 'MAJEUR'],
+    ['triangle', '#ff8c00', 'FORT'],
+    ['circle', '#ffd700', 'MOYEN'],
+    ['ring', 'rgba(245,240,232,0.3)', 'INCONNU']
+  ];
+  impactItems.forEach(([shape, color, label]) => {
+    const span = document.createElement('span');
+    span.className = 'impact-legend';
+    const shapeSvg = `<svg width="12" height="12" viewBox="-6 -6 12 12" aria-hidden="true">${makeImpactSVG(shape, color)}</svg>`;
+    span.innerHTML = shapeSvg + ' ' + label;
+    strip.appendChild(span);
+  });
+}
+
+function makeImpactSVG(shape, color) {
+  const s = 4;
+  switch (shape) {
+    case 'diamond': return `<polygon points="0,${-s} ${s},0 0,${s} ${-s},0" fill="${color}"/>`;
+    case 'triangle': return `<polygon points="0,${-s} ${s*0.87},${s*0.5} ${-s*0.87},${s*0.5}" fill="${color}"/>`;
+    case 'circle': return `<circle r="${s*0.7}" fill="${color}"/>`;
+    case 'square': return `<rect x="${-s*0.7}" y="${-s*0.7}" width="${s*1.4}" height="${s*1.4}" fill="${color}"/>`;
+    default: return `<circle r="${s*0.7}" fill="none" stroke="${color}" stroke-width="1.5"/>`;
+  }
+}
+
+// ============================
+// FILTER PILLS
+// ============================
+function renderFilterPills() {
+  const panel = document.getElementById('filterPanel');
+  panel.innerHTML = '';
+
+  const horizons = ['Toutes', 'Année 1', 'Année 2', 'Année 3'];
+  horizons.forEach(h => {
+    const btn = document.createElement('button');
+    btn.className = 'filter-pill';
+    btn.textContent = h;
+    btn.setAttribute('aria-pressed', 'false');
+    // These pills are for visual selection only here; extend logic as needed
+    btn.onclick = () => {
+      document.querySelectorAll('.filter-pill').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+    };
+    if (h === 'Toutes') btn.classList.add('active');
+    panel.appendChild(btn);
+  });
+
+  const div1 = document.createElement('div');
+  div1.className = 'filter-divider';
+  panel.appendChild(div1);
+
+  const critPill = document.createElement('button');
+  critPill.className = 'filter-pill' + (state.criticalMode ? ' active' : '');
+  critPill.textContent = '★ Critique';
+  critPill.setAttribute('aria-pressed', state.criticalMode ? 'true' : 'false');
+  critPill.onclick = () => {
+    state.criticalMode = !state.criticalMode;
+    critPill.classList.toggle('active', state.criticalMode);
+    critPill.setAttribute('aria-pressed', state.criticalMode);
+    document.getElementById('criticalToggle').classList.toggle('active', state.criticalMode);
+    document.getElementById('criticalToggle').setAttribute('aria-pressed', state.criticalMode);
+    render();
+  };
+  panel.appendChild(critPill);
+}
+
+// ============================
+// KPI
+// ============================
+function updateKPIs() {
+  const visible = INITIATIVES.filter(i => {
+    if (state.criticalMode && !i.chemin_critique) return false;
+    if (state.query && !i.initiative.toLowerCase().includes(state.query)) return false;
+    if (state.activeFilter && i.categorie !== state.activeFilter) return false;
+    return true;
+  });
+  const critCount = visible.filter(i => i.chemin_critique).length;
+  const totalDur = visible.reduce((a,i) => a + (i.duree_mois||0), 0);
+  document.getElementById('kpiStrip').innerHTML = `
+    <div class="kpi-item"><div class="kpi-value">${visible.length}</div><div class="kpi-label">Initiatives</div></div>
+    <div class="kpi-item"><div class="kpi-value">${critCount}</div><div class="kpi-label">Critiques</div></div>
+    <div class="kpi-item"><div class="kpi-value">${totalDur}</div><div class="kpi-label">Mois cumulés</div></div>
+    <div class="kpi-item"><div class="kpi-value">${CATEGORIES.length}</div><div class="kpi-label">Lignes</div></div>
+  `;
+}
+
+// ============================
+// DETAIL PANEL
+// ============================
+function openPanel(st) {
+  state.selectedId = st.initiative;
+  const panel = document.getElementById('detailPanel');
+  const inner = document.getElementById('panelInner');
+  const backdrop = document.getElementById('backdrop');
+  const color = CAT_COLOR_MAP[st.categorie] || '#c8a84b';
+  const imp = IMPACT_CONF[st.impact_norm] || IMPACT_CONF.inconnu;
+  const maxDur = 12;
+  const pct = Math.min(100, (st.duree_mois / maxDur) * 100);
+
+  inner.innerHTML = `
+    <button class="panel-close" id="panelClose" aria-label="Fermer le panneau">✕</button>
+
+    <div class="panel-ticket" style="--line-color: ${color}">
+      <div class="ticket-number">Station · ${st.horizon} · ${st.debut} → ${st.fin}</div>
+      <div class="ticket-title">${st.initiative}</div>
+      <div class="ticket-meta-row">
+        <span class="meta-chip chip-horizon">🗓 ${st.horizon}</span>
+        <span class="meta-chip chip-cat" style="border-color: ${color}33; color: ${color};">${st.categorie}</span>
+        ${st.chemin_critique ? '<span class="meta-chip chip-critical">★ Chemin critique</span>' : ''}
+      </div>
+    </div>
+
+    <div>
+      <div class="section-label">Durée</div>
+      <div class="duration-bar-wrap">
+        <div class="duration-bar-fill" style="width: ${pct}%; background: ${color};"></div>
+        <div class="duration-bar-label2">${st.debut} → ${st.fin}</div>
+        <div class="duration-bar-label">${st.duree_mois} mois</div>
+      </div>
+    </div>
+
+    <div>
+      <div class="section-label">Impact</div>
+      <div class="impact-display">
+        <div class="impact-visual">
+          <svg width="40" height="40" viewBox="-20 -20 40 40" aria-hidden="true">
+            ${makeImpactSVG(imp.shapeType, imp.fill)}
+          </svg>
         </div>
-        <p>duration_months calculé: <strong>${i.duration_months ?? 'Je ne sais pas'}</strong></p>
-        <div class="actions">
-          <button class="action" id="copyMiro">Copier pour Miro</button>
-          <button class="action" id="copyYaml">Copier YAML de cette initiative</button>
-          <button class="action" id="closeModal">Fermer</button>
-        </div>`;
-      document.getElementById('copyMiro').onclick = () => navigator.clipboard.writeText(miroText);
-      document.getElementById('copyYaml').onclick = () => navigator.clipboard.writeText(yaml);
-      document.getElementById('closeModal').onclick = () => modal.close();
-      modal.showModal();
-    }
+        <div>
+          <div style="font-size: 0.9rem; font-weight: 500; color: var(--paper);">${imp.label}</div>
+          <div style="font-size: 0.65rem; color: rgba(245,240,232,0.4); margin-top: 2px; letter-spacing: 0.08em;">${st.impact}</div>
+        </div>
+      </div>
+    </div>
 
-    function escapeHtml(s) { return s.replace(/[&<>]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[c])); }
+    <div>
+      <div class="section-label">LEAD@Thales</div>
+      <div class="lead-list">
+        ${st.lead_thales.map(l => `<div class="lead-item">${l}</div>`).join('')}
+      </div>
+    </div>
 
-    function exportJson() {
-      const items = filtered();
-      const payload = { initiatives: items, metrics: metrics(items) };
-      download('roadmap_devops_normalisee.json', JSON.stringify(payload, null, 2), 'application/json');
-    }
+    <div>
+      <div class="section-label">Ligne métro</div>
+      <div style="display:flex; align-items:center; gap:10px; padding: 10px;">
+        <div style="width:32px; height:4px; border-radius:2px; background:${color};"></div>
+        <span style="font-size:0.75rem; color:rgba(245,240,232,0.6);">${st.categorie}</span>
+      </div>
+    </div>
+  `;
 
-    function exportCsv() {
-      const items = filtered();
-      const headers = ['initiative','categorie','lead_thales','impact','impact_normalized','horizon','chemin_critique','duration_months','debut','fin'];
-      const rows = items.map(i => headers.map(h => {
-        const value = h === 'lead_thales' ? i[h].join(' | ') : i[h];
-        return `"${String(value ?? '').replaceAll('"','""')}"`;
-      }).join(','));
-      download('roadmap_devops_normalisee.csv', [headers.join(','), ...rows].join('\n'), 'text/csv');
-    }
+  panel.classList.add('open');
+  panel.setAttribute('aria-hidden', 'false');
+  backdrop.classList.add('visible');
 
-    function download(name, text, type) {
-      const blob = new Blob([text], { type });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url; a.download = name; a.click();
-      URL.revokeObjectURL(url);
-    }
+  document.getElementById('panelClose').addEventListener('click', closePanel);
+  document.getElementById('panelClose').focus();
+}
 
-    setup();
-  </script>
+function closePanel() {
+  const panel = document.getElementById('detailPanel');
+  const backdrop = document.getElementById('backdrop');
+  panel.classList.remove('open');
+  panel.setAttribute('aria-hidden', 'true');
+  backdrop.classList.remove('visible');
+  state.selectedId = null;
+}
+
+// ============================
+// EVENTS
+// ============================
+document.getElementById('backdrop').addEventListener('click', closePanel);
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') closePanel();
+});
+
+document.getElementById('criticalToggle').addEventListener('click', function() {
+  state.criticalMode = !state.criticalMode;
+  this.classList.toggle('active', state.criticalMode);
+  this.setAttribute('aria-pressed', state.criticalMode);
+  render();
+  renderFilterPills();
+});
+
+document.getElementById('searchInput').addEventListener('input', function() {
+  state.query = this.value.toLowerCase().trim();
+  render();
+});
+
+document.getElementById('exportBtn').addEventListener('click', () => {
+  const data = JSON.stringify({initiatives: INITIATIVES, categories: CATEGORIES, generated: new Date().toISOString()}, null, 2);
+  const blob = new Blob([data], {type:'application/json'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = 'roadmap-devops.json'; a.click();
+  URL.revokeObjectURL(url);
+});
+
+// Resize re-render
+let resizeTimer;
+window.addEventListener('resize', () => {
+  clearTimeout(resizeTimer);
+  resizeTimer = setTimeout(render, 150);
+});
+
+// ============================
+// INIT
+// ============================
+renderLegend();
+renderFilterPills();
+render();
+</script>
 </body>
 </html>
